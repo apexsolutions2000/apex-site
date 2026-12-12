@@ -156,7 +156,7 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 </style>
 <div class="shs" id="shs" role="dialog" aria-modal="true" aria-labelledby="shsT"><div class="sc"><button type="button" class="x" id="shsX" aria-label="Close">×</button><h3 id="shsT" data-t="shareB">Share this page</h3><input id="shsU" readonly aria-label="Link"><div class="row"><a class="btn wa" id="shsW" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn cpy" id="shsC" data-t="copyL">Copy link</button></div><div class="ok" id="shsOk" aria-live="polite"></div></div></div>
 <style>.vis{display:none;margin-top:4px;font-size:13px;opacity:.8}.vis.on{display:block}</style>
-<footer class="foot"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"><div class="hoe">— HOME OF ENGINEERS —</div><div class="vis" id="vis"><b id="visN"></b> <span data-t="vis">visitors</span></div><div class="cp" data-t="cp">© 2026 Apex Solutions · Haki zote zimehifadhiwa</div></footer>
+<footer class="foot"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"><div class="hoe">— HOME OF ENGINEERS —</div><div class="vis" id="vis"><b id="visN"></b> <span data-t="vis">visits</span><span id="visB" hidden> (<b id="visU"></b> <span data-t="visU">visitors</span>)</span></div><div class="cp" data-t="cp">© 2026 Apex Solutions · Haki zote zimehifadhiwa</div></footer>
 
 <script>
 {
@@ -172,14 +172,14 @@ const T={
   heroAlt:'3D picture of a three-bedroom house with a front verandah, lawn and boundary wall',
   tl2:'Receive your work within 24 hours',
   orderH:'Get started in 2 steps',orderP:'Choose a service, then send your details on WhatsApp. Your work is ready within 24 hours.',s1:'Choose a service',pay:'Send your details on WhatsApp',needH:'Include in your message:',shareA:'Share',shareB:'Share this page',copyL:'Copy link',copied:'Link copied',shareT:'Apex Solutions – house drawings, drawings reviews and cost estimates. Order on WhatsApp:',needN:"Send what you have. If some details are missing, that's fine: we'll make sensible assumptions based on local building practice and list them for you to confirm.",need:['Your drawings','Number of bedrooms','Other rooms (e.g. WIC, store, office)','Plot size and location (survey plan if you have it)','Your rough budget and finishes level (basic, medium or high)','Anything else we should know'],noList:1,form:['Service (Drawings, Review or Estimates):','Drawings (attach if you have them):','Number of bedrooms:','Other rooms:','Plot size and location:','Budget:','Other notes:'],after:'We will confirm your job and send you the payment details.',send:'Send on WhatsApp',
-  workH:'Our services',workP:'Here\'s what you get with each service.',zoom:'Tap any button to learn more.',vis:'visitors',cp:'© 2026 Apex Solutions · All rights reserved',why:'Why it matters:',cap:'Sample from a real Apex project · Tap to enlarge',
+  workH:'Our services',workP:'Here\'s what you get with each service.',zoom:'Tap any button to learn more.',vis:'visits',visU:'visitors',cp:'© 2026 Apex Solutions · All rights reserved',why:'Why it matters:',cap:'Sample from a real Apex project · Tap to enlarge',
   svc:[['House Drawings','From plot to roof, in one set of drawings'],['Drawings Review','Avoid costly rework'],['Cost Estimates','Know what to buy, and when']],
   msg:'Hello Apex Solutions,'},
  sw:{h1:'Jenga kesho bora kwa familia yako',heroP:'Anza na michoro sahihi ya nyumba au ukaguzi wa michoro yako, na makadirio ya gharama yanayoaminika.',tagl:'Michoro sahihi, gharama sahihi.',
   heroAlt:'Picha ya 3D ya nyumba ya vyumba vitatu vya kulala yenye baraza, bustani na ukuta wa uzio',
   tl2:'Utapokea kazi yako ndani ya saa 24',
   orderH:'Anza kwa hatua 2',orderP:'Chagua huduma, kisha tuma maelezo yako kwa WhatsApp. Kazi yako inakuwa tayari ndani ya saa 24.',s1:'Chagua huduma',pay:'Tuma maelezo ya nyumba yako kupitia WhatsApp',needH:'Tuma pamoja na ujumbe wako:',shareA:'Shiriki',shareB:'Shiriki ukurasa huu',copyL:'Nakili kiungo',copied:'Kiungo kimenakiliwa',shareT:'Apex Solutions – michoro ya nyumba, ukaguzi wa michoro na makadirio ya gharama. Agiza kwa WhatsApp:',needN:'Tuma ulichonacho. Taarifa zikikosekana, usijali: tutakamilisha kwa kufuata ujenzi wa kawaida wa eneo lako, kisha tutakuonyesha uthibitishe.',need:['Michoro yako','Idadi ya vyumba vya kulala','Vyumba vingine (mfano WIC, stoo, ofisi)','Ukubwa na mahali kiwanja kilipo (ramani ya upimaji kama unayo)','Makadirio ya bajeti yako na kiwango cha umaliziaji (cha kawaida, cha kati au cha juu)','Jambo lingine lolote tunalopaswa kujua'],noList:1,form:['Huduma (Michoro, Ukaguzi ama Makadirio):','Michoro (ambatanisha kama unayo):','Idadi ya Vyumba vya kulala:','Vyumba vingine:','Ukubwa wa kiwanja na Eneo:','Bajeti:','Maelezo mengine:'],after:'Tutakujibu kuthibitisha ombi lako, pamoja na maelekezo ya malipo.',send:'Tuma kwa WhatsApp',
-  workH:'Huduma zetu',workP:'Haya ndiyo utakayopata kwa kila huduma.',zoom:'Bonyeza kitufe chochote kuona maelezo zaidi.',vis:'wageni',cp:'© 2026 Apex Solutions · Haki zote zimehifadhiwa',why:'Kwa nini ni muhimu:',cap:'Mfano kutoka mradi halisi wa Apex · Bonyeza kukuza',
+  workH:'Huduma zetu',workP:'Haya ndiyo utakayopata kwa kila huduma.',zoom:'Bonyeza kitufe chochote kuona maelezo zaidi.',vis:'ziara',visU:'wageni',cp:'© 2026 Apex Solutions · Haki zote zimehifadhiwa',why:'Kwa nini ni muhimu:',cap:'Mfano kutoka mradi halisi wa Apex · Bonyeza kukuza',
   svc:[['Michoro ya Nyumba','Kuanzia kiwanja hadi paa, seti kamili ya michoro'],['Ukaguzi wa Michoro','Epuka gharama za kubomoa na kujenga upya'],['Makadirio ya Gharama','Jua cha kununua na wakati wa kununua']],
   msg:'Habari Apex Solutions,'}
 };
@@ -252,8 +252,9 @@ renderAll();
 </script>
 <script>
 (function(){if(!/github\.io$|apexsolutionstz\.co\.tz$/.test(location.hostname))return;
- let up=true;try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem('apexVisit')===d)up=false;else localStorage.setItem('apexVisit',d)}catch(e){}
- fetch('https://abacus.jasoncameron.dev/'+(up?'hit':'get')+'/apexsolutionstz-site/visits').then(r=>r.json()).then(j=>{const n=+j.value||0;if(n>=1){document.getElementById('visN').textContent=n.toLocaleString('en-US');document.getElementById('vis').classList.add('on')}}).catch(()=>{});
+ let up=true,nu=false;try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem('apexVisit')===d)up=false;else localStorage.setItem('apexVisit',d);if(!localStorage.getItem('apexUser')){nu=true;localStorage.setItem('apexUser','1')}}catch(e){}
+ const A='https://abacus.jasoncameron.dev/',f=n=>(+n||0).toLocaleString('en-US'),J=u=>fetch(u).then(r=>r.ok?r.json():{value:0}).catch(()=>({value:0}));
+ Promise.all([J(A+(up?'hit':'get')+'/apexsolutionstz-site/visits'),J(A+(nu?'hit':'get')+'/apexsolutionstz-site/users')]).then(([v,u])=>{const n=+v.value||0,m=+u.value||0;if(n<1)return;document.getElementById('visN').textContent=f(n);if(m>=1){document.getElementById('visU').textContent=f(m);document.getElementById('visB').hidden=false}document.getElementById('vis').classList.add('on')});
 })();
 </script>
 </body>
