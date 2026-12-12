@@ -123,13 +123,13 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 .tip .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:20px;padding:3px 10px;margin-bottom:8px}
 .tip .tag.house{color:#1d6fb8;background:#e6f2ff}.tip .tag.review{color:#6b46c1;background:#f1ebff}.tip .tag.cost{color:#1a7f4b;background:#e5f6ec}.tip .card[data-g=house]{background:#eef5fd}.tip .card[data-g=review]{background:#f4effd}.tip .card[data-g=cost]{background:#ecf7f0}.tip .card[data-g] .tag{background:#fff}.tip .card[data-g] .smp{border-color:rgba(20,33,61,.14)}.tip .card[data-g] button{background:#fff}
 .tip ul{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:15px;line-height:1.55}.tip li{margin:3px 0}
-.tip .smp{display:block;width:100%;max-width:none;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:#fff}
+.tip .smp{cursor:zoom-in;display:block;width:100%;max-width:none;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:#fff}
 .tip .cap{font-size:12px;color:var(--mute);margin-top:6px}
 .tip .why{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}.tip .why b{color:#8a6d12}
 .tip button{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--navy);font-size:22px;font-weight:800;cursor:pointer}
 .zoom{font-size:13px;color:var(--mute);margin:-8px 0 16px}
-.lb{position:fixed;inset:0;z-index:20;background:rgba(10,14,30,.92);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:56px 10px 20px}
-.lb.on{display:flex}.lb img{max-width:min(100%,900px);height:auto;border-radius:10px}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(10,14,30,.92);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:56px 10px 20px}
+.lb.on{display:flex}.lb img{max-width:min(100%,900px);height:auto;border-radius:10px;cursor:zoom-in;touch-action:pinch-zoom pan-x pan-y}.lb img.zm{max-width:none;width:220%;flex:none;cursor:zoom-out}.lb.zm{align-items:flex-start;justify-content:flex-start}
 .lb button{position:fixed;top:10px;right:10px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;font-weight:800;cursor:pointer}
 </style>
 <section class="work" id="work"><div class="wrap">
@@ -172,14 +172,14 @@ const T={
   heroAlt:'3D picture of a three-bedroom house with a front verandah, lawn and boundary wall',
   tl2:'Receive your work within 24 hours',
   orderH:'Get started in 2 steps',orderP:'Choose a service, then send your details on WhatsApp. Your work is ready within 24 hours.',s1:'Choose a service',pay:'Send your details on WhatsApp',needH:'Include in your message:',shareA:'Share',shareB:'Share this page',copyL:'Copy link',copied:'Link copied',shareT:'Apex Solutions – house drawings, drawings reviews and cost estimates. Order on WhatsApp:',needN:"Send what you have. If some details are missing, that's fine: we'll make sensible assumptions based on local building practice and list them for you to confirm.",need:['Your drawings','Number of bedrooms','Other rooms (e.g. WIC, store, office)','Plot size and location (survey plan if you have it)','Your rough budget and finishes level (basic, medium or high)','Anything else we should know'],noList:1,form:['Service (Drawings, Review or Estimates):','Drawings (attach if you have them):','Number of bedrooms:','Other rooms:','Plot size and location:','Budget:','Other notes:'],after:'We will confirm your job and send you the payment details.',send:'Send on WhatsApp',
-  workH:'Our services',workP:'Here\'s what you get with each service.',zoom:'Tap any button to learn more.',vis:'visitors',why:'Why it matters:',cap:'Sample from a real Apex project',
+  workH:'Our services',workP:'Here\'s what you get with each service.',zoom:'Tap any button to learn more.',vis:'visitors',why:'Why it matters:',cap:'Sample from a real Apex project · Tap to enlarge',
   svc:[['House Drawings','From plot to roof, in one set of drawings'],['Drawings Review','Avoid costly rework'],['Cost Estimates','Know what to buy, and when']],
   msg:'Hello Apex Solutions,'},
  sw:{h1:'Jenga kesho bora kwa familia yako',heroP:'Anza na michoro sahihi ya nyumba au ukaguzi wa michoro yako, na makadirio ya gharama yanayoaminika.',tagl:'Michoro sahihi, gharama sahihi.',
   heroAlt:'Picha ya 3D ya nyumba ya vyumba vitatu vya kulala yenye baraza, bustani na ukuta wa uzio',
   tl2:'Utapokea kazi yako ndani ya saa 24',
   orderH:'Anza kwa hatua 2',orderP:'Chagua huduma, kisha tuma maelezo yako kwa WhatsApp. Kazi yako inakuwa tayari ndani ya saa 24.',s1:'Chagua huduma',pay:'Tuma maelezo ya nyumba yako kupitia WhatsApp',needH:'Tuma pamoja na ujumbe wako:',shareA:'Shiriki',shareB:'Shiriki ukurasa huu',copyL:'Nakili kiungo',copied:'Kiungo kimenakiliwa',shareT:'Apex Solutions – michoro ya nyumba, ukaguzi wa michoro na makadirio ya gharama. Agiza kwa WhatsApp:',needN:'Tuma ulichonacho. Taarifa zikikosekana, usijali: tutakamilisha kwa kufuata ujenzi wa kawaida wa eneo lako, kisha tutakuonyesha uthibitishe.',need:['Michoro yako','Idadi ya vyumba vya kulala','Vyumba vingine (mfano WIC, stoo, ofisi)','Ukubwa na mahali kiwanja kilipo (ramani ya upimaji kama unayo)','Makadirio ya bajeti yako na kiwango cha umaliziaji (cha kawaida, cha kati au cha juu)','Jambo lingine lolote tunalopaswa kujua'],noList:1,form:['Huduma (Michoro, Ukaguzi ama Makadirio):','Michoro (ambatanisha kama unayo):','Idadi ya Vyumba vya kulala:','Vyumba vingine:','Ukubwa wa kiwanja na Eneo:','Bajeti:','Maelezo mengine:'],after:'Tutakujibu kuthibitisha ombi lako, pamoja na maelekezo ya malipo.',send:'Tuma kwa WhatsApp',
-  workH:'Huduma zetu',workP:'Haya ndiyo utakayopata kwa kila huduma.',zoom:'Bonyeza kitufe chochote kuona maelezo zaidi.',vis:'wageni',why:'Kwa nini ni muhimu:',cap:'Mfano kutoka mradi halisi wa Apex',
+  workH:'Huduma zetu',workP:'Haya ndiyo utakayopata kwa kila huduma.',zoom:'Bonyeza kitufe chochote kuona maelezo zaidi.',vis:'wageni',why:'Kwa nini ni muhimu:',cap:'Mfano kutoka mradi halisi wa Apex · Bonyeza kukuza',
   svc:[['Michoro ya Nyumba','Kuanzia kiwanja hadi paa, seti kamili ya michoro'],['Ukaguzi wa Michoro','Epuka gharama za kubomoa na kujenga upya'],['Makadirio ya Gharama','Jua cha kununua na wakati wa kununua']],
   msg:'Habari Apex Solutions,'}
 };
@@ -214,7 +214,7 @@ const hintIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.fo
 function armHint(){if(hintDone)return;document.querySelectorAll('#prods .chs').forEach(c=>{const b=c.querySelector('.hot');if(!b)return;b.classList.add('hint');if(hintIO)hintIO.observe(b);else b.classList.add('go')})}
 function renderAll(){renderStatic();renderSvc();renderProds()}
 
-$('svc').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel=+b.dataset.i;renderSvc();$('lbi').src=`img/${FL[sel]}-${lang}.webp`;$('lbi').alt=t().svc[sel][0];$('lb').classList.add('on');$('lbx').focus()});
+$('svc').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel=+b.dataset.i;renderSvc();openLb(`img/${FL[sel]}-${lang}.webp`,t().svc[sel][0])});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('apexLang',lang)}catch(e){}renderAll()});
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.hot');if(!b)return;if(!hintDone){hintDone=true;try{localStorage.setItem('apexHint','1')}catch(x){}document.querySelectorAll('.hot.hint').forEach(h=>h.classList.remove('hint','go'))}const n=b.dataset.n,it=(INFO[lang]||{})[b.dataset.g+'|'+n];
@@ -230,9 +230,15 @@ addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=document.querySel
   if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}});
 const closeTip=()=>{$('tip').classList.remove('on');back()};
 $('tipx').addEventListener('click',closeTip);$('tip').addEventListener('click',e=>{if(e.target.id==='tip')closeTip()});
-const closeLb=()=>{$('lb').classList.remove('on');back()};
+let lbH=false,lbTip=false;
+function openLb(src,alt,fromTip){const i=$('lbi');i.src=src;i.alt=alt||'';i.classList.remove('zm');$('lb').classList.remove('zm');lbTip=!!fromTip;$('lb').classList.add('on');$('lb').scrollTo(0,0);try{history.pushState({lb:1},'');lbH=true}catch(e){}$('lbx').focus()}
+function hideLb(){if(!$('lb').classList.contains('on'))return false;$('lb').classList.remove('on');if(lbTip&&$('tip').classList.contains('on')){$('tipx').focus()}else back();lbTip=false;return true}
+const closeLb=()=>{if(hideLb()&&lbH){lbH=false;try{history.back()}catch(e){}}};
+addEventListener('popstate',()=>{if(lbH){lbH=false;hideLb()}});
+$('lbi').addEventListener('click',e=>{e.stopPropagation();const i=$('lbi'),L=$('lb'),r=i.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,z=i.classList.toggle('zm');L.classList.toggle('zm',z);if(z){const q=i.getBoundingClientRect();L.scrollTo(Math.max(0,fx*q.width-L.clientWidth/2),Math.max(0,fy*q.height-L.clientHeight/2))}else L.scrollTo(0,0)});
+$('tipC').addEventListener('click',e=>{const m=e.target.closest('.smp');if(m)openLb(m.src,m.alt,true)});
 $('lbx').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeTip()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lb').classList.contains('on'))closeLb();else closeTip()}});
 const shareUrl=()=>CFG.url||location.href;
 function openShs(){const u=shareUrl();$('shsU').value=u;$('shsOk').textContent='';$('shsW').href='https://wa.me/?text='+encodeURIComponent(t().shareT+' '+u);$('shs').classList.add('on');$('shsX').focus()}
 async function doShare(){const u=shareUrl();if(navigator.share){try{await navigator.share({title:'Apex Solutions',text:t().shareT,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}openShs()}
