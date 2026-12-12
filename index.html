@@ -155,7 +155,7 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 </style>
 <div class="shs" id="shs" role="dialog" aria-modal="true" aria-labelledby="shsT"><div class="sc"><button type="button" class="x" id="shsX" aria-label="Close">×</button><h3 id="shsT" data-t="shareB">Share this page</h3><input id="shsU" readonly aria-label="Link"><div class="row"><a class="btn wa" id="shsW" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn cpy" id="shsC" data-t="copyL">Copy link</button></div><div class="ok" id="shsOk" aria-live="polite"></div></div></div>
 <style>.vis{display:none;margin-top:10px;font-size:13px;opacity:.8}.vis.on{display:block}</style>
-<footer class="foot"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"><div class="hoe">— HOME OF ENGINEERS —</div><div class="vis" id="vis"><b id="visN"></b> <span data-t="vis">visitors</span></div><button type="button" class="shf" id="shrFoot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="shareB">Share this page</span></button><div class="cp">© 2026 Apex Solutions</div></footer>
+<footer class="foot"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"><div class="hoe">— HOME OF ENGINEERS —</div><div class="vis" id="vis"><b id="visN"></b> <span data-t="vis">visitors</span></div><div class="cp">© 2026 Apex Solutions</div></footer>
 
 <script>
 {
@@ -235,7 +235,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeTip(
 const shareUrl=()=>CFG.url||location.href;
 function openShs(){const u=shareUrl();$('shsU').value=u;$('shsOk').textContent='';$('shsW').href='https://wa.me/?text='+encodeURIComponent(t().shareT+' '+u);$('shs').classList.add('on');$('shsX').focus()}
 async function doShare(){const u=shareUrl();if(navigator.share){try{await navigator.share({title:'Apex Solutions',text:t().shareT,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}openShs()}
-$('shrTop').addEventListener('click',doShare);$('shrFoot').addEventListener('click',doShare);
+$('shrTop').addEventListener('click',doShare);
 const closeShs=()=>{$('shs').classList.remove('on');back()};
 $('shsX').addEventListener('click',closeShs);$('shs').addEventListener('click',e=>{if(e.target.id==='shs')closeShs()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShs()});
