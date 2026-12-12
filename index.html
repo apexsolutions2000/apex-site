@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Solutions</title>
+<meta name="claude:search" content="A one-page website for an engineering practice offering house drawings, drawings reviews and building cost estimates, in English and Kiswahili. Visitors choose a service and send their drawings on WhatsApp; payment details are given in the chat once the job is confirmed. Navy, gold and purple, with illustrated service flyers that open full screen.">
+<meta name="description" content="Engineer-checked house drawings, reviews and cost estimates, delivered on WhatsApp.">
+<meta property="og:title" content="Apex Solutions · Build a better future for your family">
+<meta property="og:description" content="House drawings, drawings reviews and cost estimates. Order on WhatsApp, delivered on WhatsApp.">
+<meta property="og:image" content="https://apexsolutions2000.github.io/apex-site/img/og.jpg"><meta property="og:url" content="https://apexsolutions2000.github.io/apex-site/"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, local engineer's office. IDEA: an order slip under a finished-house render.
+   PICTURE: 3D render of a finished house. COLOUR/TYPE: Apex navy, gold, purple; Inter.
+   LAYOUT: intro band, 2-step order, service flyers (tap to enlarge), logo sign-off. EN | SW. Always light. */
+:root{color-scheme:light;--bg:#fff;--ink:#1a1f2b;--navy:#14213d;--gold:#c9a227;--soft:#f6f2e6;--line:#e2ddd0;--mute:#5b6270;--green:#1fa855}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:12px}
+.logo{display:block;flex:none;line-height:0}.logo img{height:38px;width:auto;display:block}
+.nav nav{display:flex;gap:8px;align-items:center;font-size:14px}
+.seg{display:flex;border:1.5px solid var(--gold);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;min-width:44px;padding:0 8px;border:0;background:transparent;color:var(--gold);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+
+@media(max-width:380px){.logo img{height:32px}}
+</style>
+<header class="nav"><div class="wrap"><a class="logo" href="#top"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"></a>
+<nav><div class="seg" role="group" aria-label="Language / Lugha"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="sw" aria-pressed="false">SW</button></div>
+<button type="button" class="shr shrwa" id="shrTop"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="shareA">Share</span></button></nav></div></header>
+
+<style>
+.hero{background:var(--navy)}
+.heroimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero .txt{padding:clamp(16px,3vw,36px) max(5vw,16px) clamp(22px,4vw,40px)}
+.hwrap{position:relative;overflow:hidden}.hwrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to bottom,rgba(19,33,60,0),rgba(19,33,60,.5) 40%,rgba(19,33,60,.9));pointer-events:none}.hero h1{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(10px,2.6vw,30px);z-index:1;margin:0;font-size:clamp(26px,7vw,50px);line-height:1.08;color:#fff;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.hero p{margin:0;color:#dfe5f1;max-width:46ch}
+.hero .tagl{margin-top:12px;color:#f0b429;font-weight:800;font-size:clamp(18px,2.4vw,22px);line-height:1.25}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;max-width:440px;margin-top:10px;color:#8a6d12;font-size:13px}
+.trust span{display:inline-flex;align-items:center;gap:5px}.trust svg{flex:none;color:#b8901c}.trust b{font-weight:700}.trust i{font-style:normal;color:#c9b680}
+
+
+@media(min-width:900px){.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center}.hero .txt{padding:32px 44px}.hwrap{height:100%}.heroimg{height:100%;max-height:520px}}
+</style>
+<section class="hero" id="top">
+<div class="hwrap"><img class="heroimg" src="img/main.webp" data-t-alt="heroAlt" alt="" width="1600" height="900">
+<h1 data-t="h1">Build a better future for your family</h1></div>
+<div class="txt">
+<p data-t="heroP">Start with the right house design, a drawings review and a reliable cost estimate.</p>
+<p class="tagl" data-t="tagl">Plan smart, build with confidence.</p>
+</div>
+</section>
+
+<style>
+.order{padding:clamp(28px,5vw,56px) 0}
+.order h2,.work h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;color:var(--navy)}
+.lead{color:var(--mute);margin:0 0 22px}
+.steps{display:grid;gap:26px}
+@media(min-width:900px){.steps{grid-template-columns:1fr 1fr;gap:40px}}
+.step{display:grid;align-content:start;grid-template-columns:36px minmax(0,1fr);gap:12px 12px;align-items:center}
+.step>div:last-child{display:contents}.step>div:last-child>*{grid-column:1/-1}.step>div:last-child>h3{grid-column:2}
+.num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:grid;place-items:center}
+.step h3{margin:0;font-size:19px}
+
+.svc{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.opt b{display:block}.opt small{color:var(--mute);font-size:14px}
+.opt>span:first-child{flex:1}.opt .pr{font-weight:800;white-space:nowrap;flex:none}
+.opt[aria-checked=true]{border-color:var(--gold);background:var(--soft)}
+
+
+
+.pw{flex:1;text-align:left;background:#fff;color:#1e1a5c;border-radius:10px;padding:8px 10px}
+.pw .lbl{color:#d61f26;font-weight:800;font-size:11px;letter-spacing:.03em}.pw .pnum{font-size:clamp(20px,6vw,24px);font-weight:800;color:#251f6b;line-height:1.15;white-space:nowrap}.pw .nm{font-weight:800;font-size:12px}.pw .pq{color:#7b76a6;font-size:12px;line-height:1.3;margin-top:2px}
+.after{max-width:440px;margin-top:12px;background:var(--soft);border-radius:12px;padding:12px}
+.need{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}.need b{color:var(--navy);font-size:15px}.need ul{margin:6px 0 0;padding-left:20px;font-size:14.5px}.need li{margin:2px 0}.need .nnote{margin:8px 0 0;font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.after p{margin:0 0 10px;font-size:15px}.after .btn{width:100%;background:var(--green);color:#fff}.after .btn{min-height:58px}.snd{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.snd small{font-weight:600;font-size:13px;opacity:.9}
+</style>
+<section class="order" id="order"><div class="wrap">
+<h2 data-t="orderH">Get started in 2 steps</h2>
+<p class="lead" data-t="orderP">Choose a service, then send your details on WhatsApp. Your work is ready within 24 hours.</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><div><h3 data-t="s1">Choose a service</h3>
+<div class="svc" id="svc" role="radiogroup"></div></div></div>
+<div class="step"><div class="num">2</div><div><h3 id="payTitle" data-t="pay">Send your details on WhatsApp</h3>
+<div class="need"><b data-t="needH">Include in your message:</b><ul id="needL"></ul><p class="nnote" data-t="needN">Send what you have. If some details are missing, that's fine: we'll make sensible assumptions based on local building practice and list them for you to confirm.</p></div>
+<div class="trust"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6" stroke-linecap="round"/></svg><b data-t="tl2">Ready in 24 hours</b></span></div>
+<div class="after"><p data-t="after">We will confirm your job and send you the payment details.</p>
+<a class="btn" id="waSend" href="https://wa.me/255626869909"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span class="snd"><span data-t="send">Send on WhatsApp</span><small>+255 626 869 909</small></span></a></div></div></div>
+</div>
+</div></section>
+
+<style>
+.work{padding:clamp(28px,5vw,56px) 0;background:var(--soft)}
+.prods{columns:1;column-gap:18px}
+@media(min-width:700px){.prods{columns:2}}
+.prod{display:block;width:100%;margin:0 0 18px;break-inside:avoid;background:#fff;border:1.5px solid rgba(201,162,39,.6);border-radius:14px;overflow:hidden;padding:0;cursor:default;position:relative;box-shadow:0 6px 18px rgba(20,33,61,.18)}
+
+.prod img{display:block;width:100%;height:auto}
+.chs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 18px}.hot{display:flex;align-items:center;gap:7px;min-height:44px;margin:0;font-family:inherit;font-weight:700;font-size:14px;line-height:1.2;color:#14213d;background:color-mix(in srgb,var(--c) 10%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:30px;padding:4px 12px 4px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}.hot .ic{width:28px;height:28px;border-radius:50%;color:#fff;display:inline-grid;place-items:center;font-size:15px;font-weight:800;flex:none}
+.hot:hover,.hot:focus-visible{outline:2.5px solid var(--gold);outline-offset:1px}.hot:active{transform:scale(.97)}.hot.hint{position:relative}.hot.hint.go::after{content:"";position:absolute;inset:-2px;border-radius:30px;border:2.5px solid var(--c);pointer-events:none;animation:hp 1.6s ease-out 3 .4s both}@keyframes hp{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+.tip{position:fixed;inset:0;z-index:25;background:rgba(10,14,30,.55);display:none;align-items:flex-end;justify-content:center}
+.tip.on{display:flex}@media(min-width:700px){.tip{align-items:center}}
+.tip .card{position:relative;background:#fff;width:min(100%,520px);min-height:160px;border-radius:16px 16px 0 0;padding:20px 20px 26px 20px;box-shadow:0 -6px 24px rgba(0,0,0,.2)}@media(min-width:700px){.tip .card{border-radius:16px}}
+.tip .card{max-height:88vh;overflow:auto}
+.tip h3{margin:0 0 8px;padding-right:40px;color:var(--navy);font-size:19px}.tip p{margin:0;color:var(--ink);font-size:15px;line-height:1.55}
+.tip .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.tip .tag.house{color:#1d6fb8;background:#e6f2ff}.tip .tag.review{color:#6b46c1;background:#f1ebff}.tip .tag.cost{color:#1a7f4b;background:#e5f6ec}.tip .card[data-g=house]{background:#eef5fd}.tip .card[data-g=review]{background:#f4effd}.tip .card[data-g=cost]{background:#ecf7f0}.tip .card[data-g] .tag{background:#fff}.tip .card[data-g] .smp{border-color:rgba(20,33,61,.14)}.tip .card[data-g] button{background:#fff}
+.tip ul{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:15px;line-height:1.55}.tip li{margin:3px 0}
+.tip .smp{display:block;width:100%;max-width:none;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:#fff}
+.tip .cap{font-size:12px;color:var(--mute);margin-top:6px}
+.tip .why{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}.tip .why b{color:#8a6d12}
+.tip button{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--navy);font-size:22px;font-weight:800;cursor:pointer}
+.zoom{font-size:13px;color:var(--mute);margin:-8px 0 16px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,14,30,.92);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:56px 10px 20px}
+.lb.on{display:flex}.lb img{max-width:min(100%,900px);height:auto;border-radius:10px}
+.lb button{position:fixed;top:10px;right:10px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;font-weight:800;cursor:pointer}
+</style>
+<section class="work" id="work"><div class="wrap">
+<h2 data-t="workH">Our services</h2>
+<p class="lead" data-t="workP">What each service includes.</p>
+<p class="zoom" data-t="zoom">Tap an item to learn more.</p>
+<div class="prods" id="prods"></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
+<div class="tip" id="tip" role="dialog" aria-modal="true" aria-labelledby="tipT"><div class="card"><button type="button" id="tipx" aria-label="Close">×</button><div id="tipC"></div></div></div>
+
+<style>
+.foot{background:var(--navy);color:#dfe5f1;padding:30px 16px 26px;text-align:center}
+.foot img{height:56px;width:auto;display:inline-block}
+.foot .hoe{color:var(--gold);font-weight:800;letter-spacing:.14em;font-size:13px;margin-top:10px}
+.shr{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1.5px solid var(--gold);border-radius:10px;background:transparent;color:var(--gold);cursor:pointer}.shrwa{display:inline-flex;align-items:center;gap:7px;padding:0 14px;font-family:inherit;font-weight:700;font-size:15px;background:var(--green);border-color:var(--green);color:#fff}
+.shf{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-weight:800;cursor:pointer}
+.shs{position:fixed;inset:0;z-index:30;background:rgba(10,14,30,.55);display:none;align-items:flex-end;justify-content:center}.shs.on{display:flex}
+.shs .sc{background:#fff;width:min(100%,460px);border-radius:16px 16px 0 0;padding:18px 18px 24px;position:relative}@media(min-width:700px){.shs{align-items:center}.shs .sc{border-radius:16px}}
+.shs h3{margin:0 0 10px;color:var(--navy);font-size:18px}.shs input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;color:var(--ink)}
+.shs .row{display:flex;gap:10px;margin-top:12px}.shs .row .btn{flex:1}.shs .wa{background:var(--green);color:#fff}.shs .cpy{background:var(--soft);color:var(--navy)}
+.shs .x{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--navy);font-size:22px;font-weight:800;cursor:pointer}.shs .ok{margin-top:8px;font-size:13px;color:var(--green);min-height:18px}
+.foot .cp{font-size:12px;opacity:.7;margin-top:12px}
+</style>
+<div class="shs" id="shs" role="dialog" aria-modal="true" aria-labelledby="shsT"><div class="sc"><button type="button" class="x" id="shsX" aria-label="Close">×</button><h3 id="shsT" data-t="shareB">Share this page</h3><input id="shsU" readonly aria-label="Link"><div class="row"><a class="btn wa" id="shsW" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn cpy" id="shsC" data-t="copyL">Copy link</button></div><div class="ok" id="shsOk" aria-live="polite"></div></div></div>
+<footer class="foot"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"><div class="hoe">— HOME OF ENGINEERS —</div><button type="button" class="shf" id="shrFoot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="shareB">Share this page</span></button><div class="cp">© 2026 Apex Solutions</div></footer>
+
+<script>
+{
+/* ===== Fill these in ===== */
+const CFG={whatsapp:'255626869909',url:'https://apexsolutions2000.github.io/apex-site/'};   // public link to share; change if the site moves
+const PRICE=[30000,30000,30000];
+const FL=['house','review','cost'],FLH=[951,853,853];
+const CH={"house": {"en": [["Setting-Out", "#16a36e", "⌂"], ["Foundation", "#f57c00", "▥"], ["Elevations", "#7c4dff", "▦"], ["Roof", "#0e9aa7", "☂"], ["Services", "#1e88e5", "≋"], ["Carpentry", "#d63384", "◧"], ["External Works", "#2e7d32", "✿"], ["Documents", "#6e7482", "☰"]], "sw": [["Upimaji", "#16a36e", "⌂"], ["Msingi", "#f57c00", "▥"], ["Mionekano", "#7c4dff", "▦"], ["Paa", "#0e9aa7", "☂"], ["Maji na Umeme", "#1e88e5", "≋"], ["Useremala", "#d63384", "◧"], ["Kazi za Nje", "#2e7d32", "✿"], ["Nyaraka", "#6e7482", "☰"]]}, "review": {"en": [["Rules", "#16a36e", "§"], ["Sizes", "#7c4dff", "▭"], ["Light & Air", "#f0b429", "☀"], ["Layout", "#d63384", "◧"], ["Damp", "#1e88e5", "☂"], ["Septic & Soak Pit", "#0e9aa7", "◎"], ["Dimensions", "#3b5bdb", "✎"], ["Water & Power", "#f57c00", "≋"], ["Security", "#6e7482", "⛨"]], "sw": [["Kanuni", "#16a36e", "§"], ["Ukubwa", "#7c4dff", "▭"], ["Mwanga na Hewa", "#f0b429", "☀"], ["Mpangilio", "#d63384", "◧"], ["Unyevu", "#1e88e5", "☂"], ["Septic na Soak Pit", "#0e9aa7", "◎"], ["Vipimo", "#3b5bdb", "✎"], ["Maji na Umeme", "#f57c00", "≋"], ["Usalama", "#6e7482", "⛨"]]}, "cost": {"en": [["Cost", "#3949ab", "Σ"], ["Materials & Labour", "#16a36e", "▤"], ["Shopping", "#f57c00", "▦"], ["Prices", "#7c4dff", "◈"], ["Duration", "#d63384", "◷"], ["Cost Savings", "#f0b429", "✂"]], "sw": [["Gharama", "#3949ab", "Σ"], ["Vifaa na Ufundi", "#16a36e", "▤"], ["Manunuzi", "#f57c00", "▦"], ["Bei", "#7c4dff", "◈"], ["Muda", "#d63384", "◷"], ["Kupunguza Gharama", "#f0b429", "✂"]]}};
+const INFO={"en": {"cost|Cost": {"g": "cost", "d": "You get the full cost of your project on one page, from the house to the finished plot.", "b": ["House, septic tank and external works, each priced", "Total construction cost and a 10% contingency", "Cost per m² for the house, to compare with local guides"], "w": "You know the full budget before you start, with nothing left out.", "i": "img/cards/c7.webp"}, "house|Setting-Out": {"g": "house", "d": "Drawings that place your house on your plot and show the fundi how to set it out.", "b": ["Plot layout with boundary distances and setbacks", "Setting-out dimensions from the plot corners", "Septic tank, soak pit, parking and gate positioned"], "w": "The house goes up in the right place, with no boundary disputes.", "i": "img/cards/h1.webp"}, "house|Foundation": {"g": "house", "d": "Drawings of everything that carries your house, from the foundation to the ring beam, with all the steel.", "b": ["Foundation plan, columns and ring beam", "Details of footings, columns and beams", "Reinforcement and bar schedule for buying steel"], "w": "A strong house, with no guessing about steel sizes on site.", "i": "img/cards/h2.webp"}, "house|Elevations": {"g": "house", "d": "Drawings that show your house from every side: floor plan, four elevations and sections.", "b": ["Floor plan with room sizes", "Elevations of all four sides", "Sections showing wall and roof heights"], "w": "You and your fundi see the same house before work starts.", "i": "img/cards/h3.webp"}, "house|Roof": {"g": "house", "d": "Drawings of the whole roof, from the trusses to the gutters and downpipes.", "b": ["Roof plan with gutters and downpipes", "Roof framing and truss details", "Gutter, capping and rainwater details"], "w": "No leaks, and rainwater kept away from the foundation.", "i": "img/cards/h4.webp"}, "house|Services": {"g": "house", "d": "Drawings of the water, drainage and electrical work in your house.", "b": ["Drainage pipes inside the house", "Water supply plan", "Electrical layout and circuits"], "w": "No breaking finished walls to run pipes or cables.", "i": "img/cards/h5.webp"}, "house|Carpentry": {"g": "house", "d": "Drawings of every door, window, kitchen unit, ceiling and finish in your house.", "b": ["Door and window schedule, grilles and security gates", "Kitchen unit and ceiling plan", "Tiles, fittings, furniture layout and paint colours"], "w": "Accurate orders for the carpenter, welder and painter.", "i": "img/cards/h6.webp"}, "house|External Works": {"g": "house", "d": "Drawings of everything outside the house: tank, septic, fence, gate, paving and garden.", "b": ["Water tank, septic tank and soak pit", "Fence, gate and their structure", "Garden, paving and external drainage"], "w": "The whole plot is planned, not just the house.", "i": "img/cards/h7.webp"}, "house|Documents": {"g": "house", "d": "The written guides that go with your drawings, for building and for looking after your house.", "b": ["General construction notes", "Construction inspection checklist", "Home maintenance guide"], "w": "Clear standards for the fundi, and care tips after you move in.", "i": "img/cards/h8.webp"}, "review|Rules": {"g": "review", "d": "We check your drawings against the planning rules for your plot size.", "b": ["Setbacks from the road, sides and back", "Plot coverage and plot ratio limits", "Space for parking and car access"], "w": "Avoids permit refusals and costly changes later.", "i": "img/cards/r1.webp"}, "review|Sizes": {"g": "review", "d": "We check your drawings for room sizes and ceiling heights against the minimum standards.", "b": ["Floor area and narrowest side of each room", "Ceiling height to regulation limits", "Space around beds and in corridors"], "w": "Rooms that are comfortable to live in, not just on paper.", "i": "img/cards/r2.webp"}, "review|Light & Air": {"g": "review", "d": "We check your drawings for daylight and fresh air in every sitting room and bedroom, using the seasonal wind directions for your area.", "b": ["Window sizes against floor area", "Openings on two walls for cross-ventilation", "Shade from the hot morning and afternoon sun"], "w": "A cooler, brighter house with lower electricity bills.", "i": "img/cards/r3.webp"}, "review|Layout": {"g": "review", "d": "We check your drawings for how the rooms work together day to day.", "b": ["Toilet and bedroom doors out of sight of the entrance", "Kitchen next to dining, with its own yard door", "Wet rooms grouped to keep pipe runs short"], "w": "Privacy for the family and cheaper plumbing.", "i": "img/cards/r4.webp"}, "review|Damp": {"g": "review", "d": "We check your drawings for protection from rain and rising damp.", "b": ["Roof pitch and eaves overhang", "Gutters and downpipes", "Plinth height and damp-proof course"], "w": "No leaks, damp walls or peeling paint.", "i": "img/cards/r5.webp"}, "review|Septic & Soak Pit": {"g": "review", "d": "We check your drawings for a safe, correctly sized septic tank and soak pit.", "b": ["Septic tank size for the number of people", "Distances from the house, boundary and well or borehole", "All waste water through the septic tank to the soak pit"], "w": "A clean, safe home, with no bad smells or early overflow.", "i": "img/cards/r6.webp"}, "review|Dimensions": {"g": "review", "d": "We check your drawings for matching dimensions and details, with no contradictions between sheets.", "b": ["Elevations and sections match the floor plan", "Door and window schedule matches the plan", "Missing dimensions and details flagged"], "w": "The fundi builds what you intended, without guessing.", "i": "img/cards/r7.webp"}, "review|Water & Power": {"g": "review", "d": "We check your drawings for a correct, safe and cost-effective water and electrical design.", "b": ["Water: tank size for your household, pipe sizes and pressure", "Drainage: pipe falls, vent pipes, traps and inspection chambers", "Electrical: circuits, earthing, safety switch and sockets kept clear of water", "Shortest pipe and cable runs to save installation cost"], "w": "Safe services that work from day one, at lower cost.", "i": "img/cards/r8.webp"}, "review|Security": {"g": "review", "d": "We check your drawings for protection from intruders, fire and termites.", "b": ["Doors and windows: grilles, security gates and strong locks", "Fence height, gate and outside lighting with no dark corners", "Fire safety: a way out from every bedroom, and smoke alarms", "Termite protection under the floor and around the foundation"], "w": "Peace of mind for your family and your investment.", "i": "img/cards/r9.webp"}, "cost|Materials & Labour": {"g": "cost", "d": "You get a budget for every construction stage, with materials and labour priced separately.", "b": ["A budget handbook with one page per stage", "Material quantities and prices, and fundi labour at local rates", "Sign-off spaces for materials received and work done"], "w": "You know how much to set aside, and where your money goes, before each stage.", "i": "img/cards/c1.webp"}, "cost|Shopping": {"g": "cost", "d": "You get a shopping list for every stage, so you buy exactly what it needs.", "b": ["Quantities in shop units (bags, pieces, trips)", "Buy the materials yourself", "Check what was used when each stage ends"], "w": "Less waste, and no short-cuts by fundis.", "i": "img/cards/c2.webp"}, "cost|Prices": {"g": "cost", "d": "You get a price list for the main materials, from shops in your area.", "b": ["Prices for cement, sand, steel, blocks, roofing, timber and tiles", "The cheapest brands that are widely used and sold near you", "Delivery to your site included", "The price date and how long the prices are valid"], "w": "Compare with any shop before you buy, and spot overcharging.", "i": "img/cards/c3.webp"}, "cost|Duration": {"g": "cost", "d": "You get a building programme showing how long each stage and the whole build will take.", "b": ["Days for each stage", "Total programme in weeks", "Stages that can run at the same time"], "w": "Plan your money and your time together.", "i": "img/cards/c4.webp"}, "cost|Cost Savings": {"g": "cost", "d": "You get practical options to lower your building cost, each with the amount you could save, without weakening your house.", "b": ["Options using common local materials", "Approximate saving for each option", "The trade-off of each choice"], "w": "Lower costs, and the choice stays yours.", "i": "img/cards/c5.webp"}}, "sw": {"cost|Gharama": {"g": "cost", "d": "Unapata gharama kamili ya mradi wako kwenye ukurasa mmoja, kuanzia nyumba hadi kiwanja kilichokamilika.", "b": ["Nyumba, septic tank na kazi za nje, kila kimoja kimepigiwa hesabu", "Jumla ya ujenzi na akiba ya 10%", "Gharama kwa m² ya nyumba, kulinganisha na miongozo ya eneo lako"], "w": "Unajua bajeti kamili kabla ya kuanza, bila kitu kuachwa nje.", "i": "img/cards/c7_sw.webp"}, "house|Upimaji": {"g": "house", "d": "Michoro inayoonyesha nyumba yako itakaa wapi kiwanjani, na jinsi fundi atakavyoipima ardhini.", "b": ["Mpangilio wa kiwanja na umbali kutoka mipakani", "Vipimo vya kuweka nyumba kutoka pembe za kiwanja", "Mahali pa septic, soak pit, maegesho na geti"], "w": "Nyumba inajengwa mahali sahihi, bila migogoro ya mipaka.", "i": "img/cards/h1_sw.webp"}, "house|Msingi": {"g": "house", "d": "Michoro ya kila kinachobeba nyumba yako, kuanzia msingi hadi mkanda wa zege, pamoja na nondo zote.", "b": ["Ramani ya msingi, nguzo na mkanda wa zege", "Maelezo ya msingi, nguzo na mikanda", "Nondo na orodha ya kukata nondo"], "w": "Nyumba imara, bila kubahatisha ukubwa wa nondo kwenye ujenzi.", "i": "img/cards/h2_sw.webp"}, "house|Mionekano": {"g": "house", "d": "Michoro inayoonyesha nyumba yako kila upande: ramani ya sakafu, mionekano minne na sections.", "b": ["Ramani ya sakafu na vipimo vya vyumba", "Mionekano ya pande zote nne", "Sections zinazoonyesha urefu wa kuta na paa"], "w": "Wewe na fundi wako mnaona nyumba moja kabla ya kuanza kazi.", "i": "img/cards/h3_sw.webp"}, "house|Paa": {"g": "house", "d": "Michoro ya paa lote, kuanzia kenchi hadi mifereji na mabomba ya mvua.", "b": ["Ramani ya paa, mifereji na mabomba ya mvua", "Mpangilio wa kenchi na trusses", "Maelezo ya mifereji, kofia za paa na maji ya mvua"], "w": "Paa lisilovuja, na maji ya mvua mbali na msingi.", "i": "img/cards/h4_sw.webp"}, "house|Maji na Umeme": {"g": "house", "d": "Michoro ya maji safi, maji taka na umeme ndani ya nyumba yako.", "b": ["Mabomba ya maji taka ndani ya nyumba", "Mpangilio wa maji safi", "Mpangilio wa umeme na saketi"], "w": "Hakuna kuvunja kuta zilizokamilika ili kupitisha mabomba au nyaya.", "i": "img/cards/h5_sw.webp"}, "house|Useremala": {"g": "house", "d": "Michoro ya kila mlango, dirisha, kabati la jiko, dari na umaliziaji wa nyumba yako.", "b": ["Orodha ya milango na madirisha, grili na milango ya usalama", "Kabati la jiko na ramani ya dari", "Tiles, vifaa vya bafu, mpangilio wa fanicha na rangi"], "w": "Oda sahihi kwa seremala, fundi chuma na fundi rangi.", "i": "img/cards/h6_sw.webp"}, "house|Kazi za Nje": {"g": "house", "d": "Michoro ya kila kitu nje ya nyumba: tanki, septic, uzio, geti, pavings na bustani.", "b": ["Tanki la maji, septic na soak pit", "Uzio, geti na muundo wake", "Bustani, pavings na mifereji ya nje"], "w": "Kiwanja chote kimepangwa, si nyumba peke yake.", "i": "img/cards/h7_sw.webp"}, "house|Nyaraka": {"g": "house", "d": "Miongozo ya maandishi inayoambatana na michoro yako, kwa ujenzi na kutunza nyumba.", "b": ["Maelezo ya jumla ya ujenzi", "Orodha ya ukaguzi wa ujenzi", "Mwongozo wa kutunza nyumba"], "w": "Viwango wazi kwa fundi, na ushauri wa kutunza nyumba baada ya kuhamia.", "i": "img/cards/h8_sw.webp"}, "review|Kanuni": {"g": "review", "d": "Tunakagua michoro yako dhidi ya kanuni za ukubwa wa kiwanja chako.", "b": ["Umbali kutoka barabara, pembeni na nyuma", "Kiwango cha eneo la kujenga kwenye kiwanja", "Nafasi ya maegesho na njia ya gari"], "w": "Unaepuka kukataliwa kibali na mabadiliko ya gharama baadaye.", "i": "img/cards/r1_sw.webp"}, "review|Ukubwa": {"g": "review", "d": "Tunakagua michoro yako kuona kama ukubwa wa vyumba na urefu wa dari vinafikia viwango vya chini.", "b": ["Eneo la sakafu na upande mfupi wa kila chumba", "Urefu wa dari kulingana na kanuni", "Nafasi kuzunguka vitanda na kwenye korido"], "w": "Vyumba vizuri kuishi, si kwenye karatasi tu.", "i": "img/cards/r2_sw.webp"}, "review|Mwanga na Hewa": {"g": "review", "d": "Tunakagua michoro yako kuona mwanga wa mchana na hewa safi kwa kila sebule na chumba cha kulala, kulingana na mwelekeo wa upepo wa msimu katika eneo lako.", "b": ["Ukubwa wa madirisha ukilinganisha na eneo la sakafu", "Madirisha kwenye kuta mbili kwa mzunguko wa hewa", "Kinga dhidi ya jua kali la asubuhi na jioni"], "w": "Nyumba yenye ubaridi na mwanga zaidi, na bili ndogo ya umeme.", "i": "img/cards/r3_sw.webp"}, "review|Mpangilio": {"g": "review", "d": "Tunakagua michoro yako kuona jinsi vyumba vinavyofanya kazi pamoja kila siku.", "b": ["Milango ya choo na vyumba vya kulala isionekane kutoka mlangoni", "Jiko karibu na sehemu ya kulia chakula, lenye mlango wake wa nje", "Vyumba vya maji karibu karibu ili mabomba yawe mafupi"], "w": "Faragha kwa familia na gharama ndogo za mabomba.", "i": "img/cards/r4_sw.webp"}, "review|Unyevu": {"g": "review", "d": "Tunakagua michoro yako kuona kinga dhidi ya mvua na unyevu kutoka ardhini.", "b": ["Mteremko wa paa na urefu wa eaves", "Mifereji na mabomba ya maji ya mvua", "Urefu wa plinth na kinga ya unyevu (DPC)"], "w": "Hakuna kuvuja, kuta zenye unyevu au rangi kubanduka.", "i": "img/cards/r5_sw.webp"}, "review|Septic na Soak Pit": {"g": "review", "d": "Tunakagua michoro yako kuona kama septic tank na soak pit ni salama na zina ukubwa sahihi.", "b": ["Ukubwa wa septic kulingana na idadi ya watu", "Umbali kutoka nyumba, mpaka na kisima", "Maji taka yote kupitia septic hadi soak pit"], "w": "Mazingira safi na salama, bila harufu wala septic kujaa mapema.", "i": "img/cards/r6_sw.webp"}, "review|Vipimo": {"g": "review", "d": "Tunakagua michoro yako kuona kama vipimo na maelezo yanaendana, bila kupingana kati ya karatasi.", "b": ["Mionekano na sections zinaendana na ramani ya sakafu", "Orodha ya milango na madirisha inaendana na ramani", "Vipimo na maelezo yanayokosekana yanaonyeshwa"], "w": "Fundi anajenga ulichokusudia, bila kubahatisha.", "i": "img/cards/r7_sw.webp"}, "review|Maji na Umeme": {"g": "review", "d": "Tunakagua michoro yako kuona kama muundo wa maji na umeme ni sahihi, salama na wa gharama nafuu.", "b": ["Maji: ukubwa wa tanki kwa familia yako, ukubwa wa mabomba na nguvu ya maji", "Maji taka: mteremko wa mabomba, mabomba ya hewa, traps na chemba za ukaguzi", "Umeme: saketi, earthing, swichi ya usalama na soketi mbali na maji", "Njia fupi za mabomba na nyaya ili kupunguza gharama za ufungaji"], "w": "Huduma salama zinazofanya kazi tangu siku ya kwanza, kwa gharama ndogo.", "i": "img/cards/r8_sw.webp"}, "review|Usalama": {"g": "review", "d": "Tunakagua michoro yako kuona kinga dhidi ya wezi, moto na mchwa.", "b": ["Milango na madirisha: grili, milango ya usalama na kufuli imara", "Urefu wa uzio, geti na taa za nje bila pembe zenye giza", "Usalama wa moto: njia ya kutoka kila chumba cha kulala, na kengele za moshi", "Kinga ya mchwa chini ya sakafu na kuzunguka msingi"], "w": "Amani ya moyo kwa familia na uwekezaji wako.", "i": "img/cards/r9_sw.webp"}, "cost|Vifaa na Ufundi": {"g": "cost", "d": "Unapata bajeti ya kila hatua ya ujenzi, bei ya vifaa na ya ufundi kila moja peke yake.", "b": ["Kitabu cha bajeti chenye ukurasa mmoja kwa kila hatua", "Idadi na bei za vifaa, na ufundi kwa bei za mafundi wa eneo lako", "Sehemu za kusaini vifaa vilipopokelewa na ufundi ulipoisha"], "w": "Unajua kiasi cha kutenga, na pesa yako inakwenda wapi, kabla ya kila hatua.", "i": "img/cards/c1_sw.webp"}, "cost|Manunuzi": {"g": "cost", "d": "Unapata orodha ya manunuzi ya kila hatua, ili ununue kile hasa kinachohitajika.", "b": ["Idadi kwa vipimo vya dukani (mifuko, vipande, safari)", "Nunua vifaa mwenyewe", "Linganisha vilivyotumika kila hatua ikiisha"], "w": "Upotevu mdogo, na mafundi hawapunguzi vifaa.", "i": "img/cards/c2_sw.webp"}, "cost|Bei": {"g": "cost", "d": "Unapata orodha ya bei za vifaa vikuu kutoka maduka ya eneo lako.", "b": ["Bei za saruji, mchanga, nondo, tofali, mabati, mbao na tiles", "Chapa nafuu zinazotumika sana na kuuzwa karibu nawe", "Usafirishaji hadi eneo lako umejumuishwa", "Tarehe ya bei na muda ambao bei ni halali"], "w": "Linganisha na duka lolote kabla ya kununua, na utambue ukizidishiwa bei.", "i": "img/cards/c3_sw.webp"}, "cost|Muda": {"g": "cost", "d": "Unapata ratiba ya ujenzi inayoonyesha muda wa kila hatua na wa ujenzi wote.", "b": ["Siku za kila hatua", "Jumla ya muda kwa wiki", "Hatua zinazoweza kwenda pamoja"], "w": "Andaa pesa na muda wako pamoja.", "i": "img/cards/c4_sw.webp"}, "cost|Kupunguza Gharama": {"g": "cost", "d": "Unapata njia za kupunguza gharama za ujenzi, kila moja na kiasi unachoweza kuokoa, bila kudhoofisha nyumba yako.", "b": ["Chaguo kwa vifaa vya kawaida vya eneo lako", "Makadirio ya kiasi kinachookolewa kwa kila chaguo", "Upande wa pili wa kila chaguo"], "w": "Gharama ndogo, na uamuzi unabaki kwako.", "i": "img/cards/c5_sw.webp"}}};
+
+const T={
+ en:{h1:'Build a better future for your family',heroP:'Start with the right house design, a drawings review and a reliable cost estimate.',tagl:'Plan smart, build with confidence.',
+  heroAlt:'3D picture of a three-bedroom house with a front verandah, lawn and boundary wall',
+  tl2:'Receive your work within 24 hours',
+  orderH:'Get started in 2 steps',orderP:'Choose a service, then send your details on WhatsApp. Your work is ready within 24 hours.',s1:'Choose a service',pay:'Send your details on WhatsApp',needH:'Include in your message:',shareA:'Share',shareB:'Share this page',copyL:'Copy link',copied:'Link copied',shareT:'Apex Solutions – house drawings, drawings reviews and cost estimates. Order on WhatsApp:',needN:"Send what you have. If some details are missing, that's fine: we'll make sensible assumptions based on local building practice and list them for you to confirm.",need:['Your drawings','Number of bedrooms','Other rooms (e.g. WIC, store, office)','Plot size and location (survey plan if you have it)','Your rough budget and finishes level (basic, medium or high)','Anything else we should know'],noList:1,form:['Service (Drawings, Review or Estimates):','Drawings (attach if you have them):','Number of bedrooms:','Other rooms:','Plot size and location:','Budget:','Other notes:'],after:'We will confirm your job and send you the payment details.',send:'Send on WhatsApp',
+  workH:'Our services',workP:'What you get in each service.',zoom:'Tap any item to learn more.',why:'Why it matters:',cap:'Sample from a real Apex project',
+  svc:[['House Drawings','From plot to roof, in one set of drawings'],['Drawings Review','Avoid costly rework'],['Cost Estimates','Know what to buy, and when']],
+  msg:'Hello Apex Solutions,'},
+ sw:{h1:'Jenga kesho bora kwa familia yako',heroP:'Anza na michoro sahihi ya nyumba au ukaguzi wa michoro yako, na makadirio ya gharama yanayoaminika.',tagl:'Michoro sahihi, gharama sahihi.',
+  heroAlt:'Picha ya 3D ya nyumba ya vyumba vitatu vya kulala yenye baraza, bustani na ukuta wa uzio',
+  tl2:'Utapokea kazi yako ndani ya saa 24',
+  orderH:'Anza kwa hatua 2',orderP:'Chagua huduma, kisha tuma maelezo yako kwa WhatsApp. Kazi yako inakuwa tayari ndani ya saa 24.',s1:'Chagua huduma',pay:'Tuma maelezo ya nyumba yako kupitia WhatsApp',needH:'Tuma pamoja na ujumbe wako:',shareA:'Shiriki',shareB:'Shiriki ukurasa huu',copyL:'Nakili kiungo',copied:'Kiungo kimenakiliwa',shareT:'Apex Solutions – michoro ya nyumba, ukaguzi wa michoro na makadirio ya gharama. Agiza kwa WhatsApp:',needN:'Tuma ulichonacho. Taarifa zikikosekana, usijali: tutakamilisha kwa kufuata ujenzi wa kawaida wa eneo lako, kisha tutakuonyesha uthibitishe.',need:['Michoro yako','Idadi ya vyumba vya kulala','Vyumba vingine (mfano WIC, stoo, ofisi)','Ukubwa na mahali kiwanja kilipo (ramani ya upimaji kama unayo)','Makadirio ya bajeti yako na kiwango cha umaliziaji (cha kawaida, cha kati au cha juu)','Jambo lingine lolote tunalopaswa kujua'],noList:1,form:['Huduma (Michoro, Ukaguzi ama Makadirio):','Michoro (ambatanisha kama unayo):','Idadi ya Vyumba vya kulala:','Vyumba vingine:','Ukubwa wa kiwanja na Eneo:','Bajeti:','Maelezo mengine:'],after:'Tutakujibu kuthibitisha ombi lako, pamoja na maelekezo ya malipo.',send:'Tuma kwa WhatsApp',
+  workH:'Huduma zetu',workP:'Unachopata katika kila huduma.',zoom:'Gusa kipengele chochote kuona maelezo zaidi.',why:'Kwa nini ni muhimu:',cap:'Mfano kutoka mradi halisi wa Apex',
+  svc:[['Michoro ya Nyumba','Kuanzia kiwanja hadi paa, seti kamili ya michoro'],['Ukaguzi wa Michoro','Epuka gharama za kubomoa na kujenga upya'],['Makadirio ya Gharama','Jua cha kununua na wakati wa kununua']],
+  msg:'Habari Apex Solutions,'}
+};
+let lang='en',sel=0;
+try{const v=localStorage.getItem('apexLang');if(v==='sw'||v==='en')lang=v}catch(e){}
+const $=id=>document.getElementById(id);
+const tsh=v=>'TZS '+v.toLocaleString('en-US');
+const t=()=>T[lang];
+
+function renderStatic(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t()[el.dataset.t]});
+  document.querySelectorAll('[data-t-alt]').forEach(el=>{el.alt=t()[el.dataset.tAlt]});
+  document.querySelectorAll('[data-t-aria]').forEach(el=>{el.setAttribute('aria-label',t()[el.dataset.tAria])});
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('svc').setAttribute('aria-label',t().s1);
+}
+function renderSvc(){
+  $('svc').innerHTML=t().svc.map(([n,d],i)=>`<button class="opt" role="radio" aria-checked="${i===sel}" data-i="${i}"><span><b>${n}</b><small>${d}</small></span><span class="pr">${tsh(PRICE[i])}</span></button>`).join('');
+  $('needL').innerHTML=t().need.map(x=>`<li>${x}</li>`).join('');
+  const svcL=t().svc.map(([n],i)=>`${i===sel?'☑':'☐'} ${n} – ${tsh(PRICE[i])}`).join('\n');
+  $('waSend').href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t().msg+(t().noList?'':'\n'+svcL)+'\n\n'+t().form.join('\n'))}`;
+}
+function renderProds(){
+  $('prods').innerHTML=t().svc.map(([n],i)=>{const k=FL[i],img=`<img src="img/${k}-${lang}.webp" alt="${n}" width="900" height="${FLH[i]}" loading="lazy">`,
+    hs=(CH[k][lang]||[]).map(([nm,c,ic])=>`<button type="button" class="hot" data-n="${esc(nm)}" data-g="${k}" style="--c:${c}"><span class="ic" aria-hidden="true" style="background:${c}">${ic}</span>${esc(nm)}</button>`).join('');
+    return `<div class="prod">${img}<div class="chs">${hs}</div></div>`}).join('');
+  armHint();
+}
+let hintDone=false;try{hintDone=localStorage.getItem('apexHint')==='1'}catch(e){}
+const hintIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('go');hintIO.unobserve(x.target)}}),{threshold:.9}):null;
+function armHint(){if(hintDone)return;document.querySelectorAll('#prods .chs').forEach(c=>{const b=c.querySelector('.hot');if(!b)return;b.classList.add('hint');if(hintIO)hintIO.observe(b);else b.classList.add('go')})}
+function renderAll(){renderStatic();renderSvc();renderProds()}
+
+$('svc').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel=+b.dataset.i;renderSvc();$('lbi').src=`img/${FL[sel]}-${lang}.webp`;$('lbi').alt=t().svc[sel][0];$('lb').classList.add('on');$('lbx').focus()});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('apexLang',lang)}catch(e){}renderAll()});
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+$('prods').addEventListener('click',e=>{const b=e.target.closest('.hot');if(!b)return;if(!hintDone){hintDone=true;try{localStorage.setItem('apexHint','1')}catch(x){}document.querySelectorAll('.hot.hint').forEach(h=>h.classList.remove('hint','go'))}const n=b.dataset.n,it=(INFO[lang]||{})[b.dataset.g+'|'+n];
+  const svc=it?t().svc[FL.indexOf(it.g)][0]:'';
+  $('tipC').innerHTML=it?`<span class="tag ${it.g}">${esc(svc.toUpperCase())}</span><h3 id="tipT">${esc(n)}</h3><p>${esc(it.d)}</p><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="why"><b>${esc(t().why)}</b> ${esc(it.w)}</p><img class="smp" src="${it.i}" alt="${esc(n)}" loading="lazy"><div class="cap">${esc(t().cap)}</div>`:`<h3 id="tipT">${esc(n)}</h3>`;
+  $('tip').querySelector('.card').dataset.g=it?it.g:'';$('tip').classList.add('on');$('tip').querySelector('.card').scrollTop=0;$('tipx').focus()});
+let lastBtn=null;
+addEventListener('click',e=>{const b=e.target.closest('button,a');if(b&&!b.closest('[role=dialog]'))lastBtn=b},true);
+function back(){if(lastBtn&&document.contains(lastBtn))lastBtn.focus({preventScroll:true});}
+addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=document.querySelector('[role=dialog].on');if(!d)return;
+  const f=[...d.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);
+  if(!f.length){e.preventDefault();return}const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}});
+const closeTip=()=>{$('tip').classList.remove('on');back()};
+$('tipx').addEventListener('click',closeTip);$('tip').addEventListener('click',e=>{if(e.target.id==='tip')closeTip()});
+const closeLb=()=>{$('lb').classList.remove('on');back()};
+$('lbx').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeTip()}});
+const shareUrl=()=>CFG.url||location.href;
+function openShs(){const u=shareUrl();$('shsU').value=u;$('shsOk').textContent='';$('shsW').href='https://wa.me/?text='+encodeURIComponent(t().shareT+' '+u);$('shs').classList.add('on');$('shsX').focus()}
+async function doShare(){const u=shareUrl();if(navigator.share){try{await navigator.share({title:'Apex Solutions',text:t().shareT,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}openShs()}
+$('shrTop').addEventListener('click',doShare);$('shrFoot').addEventListener('click',doShare);
+const closeShs=()=>{$('shs').classList.remove('on');back()};
+$('shsX').addEventListener('click',closeShs);$('shs').addEventListener('click',e=>{if(e.target.id==='shs')closeShs()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShs()});
+$('shsC').addEventListener('click',async()=>{const u=$('shsU');try{await navigator.clipboard.writeText(u.value)}catch(e){u.select();try{document.execCommand('copy')}catch(_){}}$('shsOk').textContent=t().copied});
+renderAll();
+}
+</script>
+</body>
+</html>
