@@ -259,8 +259,21 @@ renderAll();
 })();
 </script>
 <script>
-/* private visit count (anonymous, once per browser session) */
-(function(){try{if(sessionStorage.getItem('vc_p'))return;sessionStorage.setItem('vc_p','1');var K='sb_publishable_lTJvAwVOETgnRlwsRXHoLg_4_NeOSTA';fetch('https://pqzjfqyqvbtgoaqkorup.supabase.co/rest/v1/stat_events',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'apex',kind:'visit'}),keepalive:true}).catch(function(){})}catch(e){}})();
+/* private anonymous counts (visits, services, products opened, WhatsApp sends, language, shares) */
+(function(){var K='sb_publishable_lTJvAwVOETgnRlwsRXHoLg_4_NeOSTA',U='https://pqzjfqyqvbtgoaqkorup.supabase.co/rest/v1/stat_events';
+function send(kind,label){try{var o={site:'apex',kind:kind};if(label)o.label=String(label).slice(0,80);fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
+try{if(!sessionStorage.getItem('vc_p')){sessionStorage.setItem('vc_p','1');send('visit')}}catch(e){}
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
+ if(b=t.closest('#svc .opt')){var n='';try{n=FL[+b.dataset.i]}catch(x){}send('service',n||(b.querySelector('b')||{}).textContent);return}
+ if(b=t.closest('#prods .hot')){send('product',b.dataset.n);return}
+ if(t.closest('#waSend')){send('wasend','form');return}
+ if(b=t.closest('.seg button')){if(b.dataset.lang)send('lang',b.dataset.lang);return}
+ if(t.closest('#shrTop')){send('share','tap');return}
+ if(t.closest('#shsW')){send('shared','whatsapp');return}
+ if(t.closest('#shsC')){send('shared','copy link');return}
+},true);
+try{if(navigator.share){var o=navigator.share.bind(navigator);navigator.share=function(){return o.apply(null,arguments).then(function(r){send('shared','phone menu');return r})}}}catch(e){}
+})();
 </script>
 </body>
 </html>
