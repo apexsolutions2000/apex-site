@@ -156,8 +156,7 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 .foot .cp{font-size:12px;opacity:.7;margin-top:6px}
 </style>
 <div class="shs" id="shs" role="dialog" aria-modal="true" aria-labelledby="shsT"><div class="sc"><button type="button" class="x" id="shsX" aria-label="Close">×</button><h3 id="shsT" data-t="shareB">Share this page</h3><input id="shsU" readonly aria-label="Link"><div class="row"><a class="btn wa" id="shsW" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn cpy" id="shsC" data-t="copyL">Copy link</button></div><div class="ok" id="shsOk" aria-live="polite"></div></div></div>
-<style>.vis{display:none;margin-top:4px;font-size:13px;opacity:.8}.vis.on{display:block}</style>
-<footer class="foot"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"><div class="hoe">— HOME OF ENGINEERS —</div><div class="vis" id="vis"><b id="visN"></b> <span data-t="vis">Visits</span><span id="visB" hidden> (<b id="visU"></b> <span data-t="visU">Visitors</span>)</span></div><div class="cp" data-t="cp">© 2026 Apex Solutions · Haki Zote Zimehifadhiwa</div></footer>
+<footer class="foot"><img src="img/logo.png" alt="apex. solutions" width="283" height="120"><div class="hoe">— HOME OF ENGINEERS —</div><div class="cp" data-t="cp">© 2026 Apex Solutions · Haki Zote Zimehifadhiwa</div></footer>
 
 <script>
 {
@@ -250,13 +249,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShs()});
 $('shsC').addEventListener('click',async()=>{const u=$('shsU');try{await navigator.clipboard.writeText(u.value)}catch(e){u.select();try{document.execCommand('copy')}catch(_){}}$('shsOk').textContent=t().copied});
 renderAll();
 }
-</script>
-<script>
-(function(){if(!/github\.io$|apexsolutionstz\.co\.tz$/.test(location.hostname))return;
- let up=true,nu=false;try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem('apexVisit')===d)up=false;else localStorage.setItem('apexVisit',d);if(!localStorage.getItem('apexUser')){nu=true;localStorage.setItem('apexUser','1')}}catch(e){}
- const A='https://abacus.jasoncameron.dev/',f=n=>(+n||0).toLocaleString('en-US'),J=u=>fetch(u).then(r=>r.ok?r.json():{value:0}).catch(()=>({value:0}));
- Promise.all([J(A+(up?'hit':'get')+'/apexsolutionstz-site/visits'),J(A+(nu?'hit':'get')+'/apexsolutionstz-site/users')]).then(([v,u])=>{const n=+v.value||0,m=+u.value||0;if(n<1)return;document.getElementById('visN').textContent=f(n);if(m>=1){document.getElementById('visU').textContent=f(m);document.getElementById('visB').hidden=false}document.getElementById('vis').classList.add('on')});
-})();
 </script>
 <script>
 /* private anonymous counts (visits, services, products opened, WhatsApp sends, language, shares) */
