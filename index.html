@@ -101,9 +101,8 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 .after p{margin:0 0 10px;font-size:15px}.after .btn{width:100%;background:var(--green);color:#fff}.after .btn{min-height:58px}.snd{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.snd small{font-weight:600;font-size:13px;opacity:.9}
 
 /* stable panels (16 Dec 2026): page behind is locked, panels use the stable screen height, swipes stay inside */
-html:has(.tip.on,.lb.on,.shs.on){overflow:hidden;overscroll-behavior:none}
 .tip,.shs,.lb{overscroll-behavior:contain}.tip .card,.shs .sc{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.tip .card{max-height:88vh;max-height:88svh;touch-action:pan-y}.lb{height:100vh;height:100svh}
+.tip .card{max-height:88vh;max-height:88svh;touch-action:pan-y;box-shadow:none}.tip .card .smp{display:block;width:100%;height:auto}.lb{height:100vh;height:100svh}
 </style>
 <section class="work" id="work"><div class="wrap">
 <h2 data-t="workH">Our services</h2>
@@ -204,6 +203,7 @@ const $=id=>document.getElementById(id);
 const tsh=v=>'TZS '+v.toLocaleString('en-US');
 const t=()=>T[lang];
 
+const SZ={"img/cards/c1.webp":[560,614],"img/cards/c1_sw.webp":[573,614],"img/cards/c2.webp":[795,612],"img/cards/c2_sw.webp":[812,598],"img/cards/c3.webp":[811,548],"img/cards/c3_sw.webp":[812,571],"img/cards/c4.webp":[812,470],"img/cards/c4_sw.webp":[812,443],"img/cards/c5.webp":[784,388],"img/cards/c5_sw.webp":[784,438],"img/cards/c7.webp":[816,569],"img/cards/c7_sw.webp":[816,568],"img/cards/h1.webp":[753,584],"img/cards/h1_sw.webp":[754,584],"img/cards/h2.webp":[811,504],"img/cards/h2_sw.webp":[812,497],"img/cards/h3.webp":[792,393],"img/cards/h3_sw.webp":[792,393],"img/cards/h4.webp":[614,584],"img/cards/h4_sw.webp":[614,584],"img/cards/h5.webp":[808,575],"img/cards/h5_sw.webp":[808,561],"img/cards/h6.webp":[779,582],"img/cards/h6_sw.webp":[755,584],"img/cards/h7.webp":[723,608],"img/cards/h7_sw.webp":[723,608],"img/cards/h8.webp":[625,611],"img/cards/h8_sw.webp":[630,611],"img/cards/r1.webp":[671,608],"img/cards/r1_sw.webp":[725,609],"img/cards/r2.webp":[536,606],"img/cards/r2_sw.webp":[536,606],"img/cards/r3.webp":[703,608],"img/cards/r3_sw.webp":[795,608],"img/cards/r4.webp":[537,606],"img/cards/r4_sw.webp":[537,606],"img/cards/r5.webp":[810,494],"img/cards/r5_sw.webp":[811,484],"img/cards/r6.webp":[582,609],"img/cards/r6_sw.webp":[551,609],"img/cards/r7.webp":[805,494],"img/cards/r7_sw.webp":[800,458],"img/cards/r8.webp":[812,554],"img/cards/r8_sw.webp":[814,538],"img/cards/r9.webp":[786,606],"img/cards/r9_sw.webp":[802,464]};
 function renderStatic(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t()[el.dataset.t]});
@@ -234,7 +234,7 @@ document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.clo
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.hot');if(!b)return;if(!hintDone){hintDone=true;try{localStorage.setItem('apexHint','1')}catch(x){}document.querySelectorAll('.hot.hint').forEach(h=>h.classList.remove('hint','go'))}const n=b.dataset.n,it=(INFO[lang]||{})[b.dataset.g+'|'+n];
   const svc=it?t().svc[FL.indexOf(it.g)][0]:'';
-  $('tipC').innerHTML=it?`<span class="tag ${it.g}">${esc(svc.toUpperCase())}</span><h3 id="tipT">${esc(n)}</h3><p>${esc(it.d)}</p><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="why"><b>${esc(t().why)}</b> ${esc(it.w)}</p><img class="smp" src="${it.i}" alt="${esc(n)}" loading="lazy"><div class="cap">${esc(t().cap)}</div>`:`<h3 id="tipT">${esc(n)}</h3>`;
+  $('tipC').innerHTML=it?`<span class="tag ${it.g}">${esc(svc.toUpperCase())}</span><h3 id="tipT">${esc(n)}</h3><p>${esc(it.d)}</p><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="why"><b>${esc(t().why)}</b> ${esc(it.w)}</p><img class="smp" src="${it.i}" alt="${esc(n)}" width="${(SZ[it.i]||[800,560])[0]}" height="${(SZ[it.i]||[800,560])[1]}" decoding="async"><div class="cap">${esc(t().cap)}</div>`:`<h3 id="tipT">${esc(n)}</h3>`;
   $('tip').querySelector('.card').dataset.g=it?it.g:'';$('tip').classList.add('on');$('tip').querySelector('.card').scrollTop=0;$('tipx').focus({preventScroll:true})});
 let lastBtn=null;
 addEventListener('click',e=>{const b=e.target.closest('button,a');if(b&&!b.closest('[role=dialog]'))lastBtn=b},true);
@@ -309,9 +309,12 @@ if(dy>90||fast){card.style.transform='translateY(110%)';setTimeout(function(){ca
 else{card.style.transform='';root.style.background='';setTimeout(function(){card.style.transition='';card.style.animation=''},210)}}
 card.addEventListener('touchend',end,{passive:true});card.addEventListener('touchcancel',end,{passive:true})}
 var tip=document.getElementById('tip'),shs=document.getElementById('shs');
-if(tip)wire(tip,tip.querySelector('.card'),function(){var x=document.getElementById('tipx');if(x)x.click()});
-if(shs)wire(shs,shs.querySelector('.sc'),function(){var x=document.getElementById('shsX');if(x)x.click()});
+/* swipe-to-close removed 16 Dec 2026: it fought the browser's own scrolling and made panels feel rough */
 }catch(e){}})();
+</script>
+<script>
+/* touches on the dark backdrop of a panel do not scroll the page behind it */
+['tip','shs'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('touchmove',function(ev){if(ev.target===el)ev.preventDefault()},{passive:false})});
 </script>
 </body>
 </html>
