@@ -99,6 +99,11 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 .after{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px}
 .need{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}.need b{color:var(--navy);font-size:15px}.need ul{margin:6px 0 0;padding-left:20px;font-size:14.5px}.need li{margin:2px 0}.need .nnote{margin:8px 0 0;font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
 .after p{margin:0 0 10px;font-size:15px}.after .btn{width:100%;background:var(--green);color:#fff}.after .btn{min-height:58px}.snd{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.snd small{font-weight:600;font-size:13px;opacity:.9}
+
+/* stable panels (16 Dec 2026): page behind is locked, panels use the stable screen height, swipes stay inside */
+html:has(.tip.on,.lb.on,.shs.on){overflow:hidden;overscroll-behavior:none}
+.tip,.shs,.lb{overscroll-behavior:contain}.tip .card,.shs .sc{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tip .card{max-height:88vh;max-height:88svh;touch-action:pan-y}.lb{height:100vh;height:100svh}
 </style>
 <section class="work" id="work"><div class="wrap">
 <h2 data-t="workH">Our services</h2>
@@ -230,7 +235,7 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.hot');if(!b)return;if(!hintDone){hintDone=true;try{localStorage.setItem('apexHint','1')}catch(x){}document.querySelectorAll('.hot.hint').forEach(h=>h.classList.remove('hint','go'))}const n=b.dataset.n,it=(INFO[lang]||{})[b.dataset.g+'|'+n];
   const svc=it?t().svc[FL.indexOf(it.g)][0]:'';
   $('tipC').innerHTML=it?`<span class="tag ${it.g}">${esc(svc.toUpperCase())}</span><h3 id="tipT">${esc(n)}</h3><p>${esc(it.d)}</p><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="why"><b>${esc(t().why)}</b> ${esc(it.w)}</p><img class="smp" src="${it.i}" alt="${esc(n)}" loading="lazy"><div class="cap">${esc(t().cap)}</div>`:`<h3 id="tipT">${esc(n)}</h3>`;
-  $('tip').querySelector('.card').dataset.g=it?it.g:'';$('tip').classList.add('on');$('tip').querySelector('.card').scrollTop=0;$('tipx').focus()});
+  $('tip').querySelector('.card').dataset.g=it?it.g:'';$('tip').classList.add('on');$('tip').querySelector('.card').scrollTop=0;$('tipx').focus({preventScroll:true})});
 let lastBtn=null;
 addEventListener('click',e=>{const b=e.target.closest('button,a');if(b&&!b.closest('[role=dialog]'))lastBtn=b},true);
 function back(){if(lastBtn&&document.contains(lastBtn))lastBtn.focus({preventScroll:true});}
@@ -242,9 +247,9 @@ const fadeOff=(el)=>{if(!el.classList.contains('on')||el.classList.contains('out
 const closeTip=()=>{fadeOff($('tip'));back()};
 $('tipx').addEventListener('click',closeTip);$('tip').addEventListener('click',e=>{if(e.target.id==='tip')closeTip()});
 let lbH=false,lbTip=false;
-function openLb(src,alt,fromTip){const i=$('lbi');i.src=src;i.alt=alt||'';i.classList.remove('zm');$('lb').classList.remove('zm');lbTip=!!fromTip;$('lb').classList.add('on');$('lb').scrollTo(0,0);try{history.pushState({lb:1},'');lbH=true}catch(e){}$('lbx').focus()}
-function hideLb(){if(!$('lb').classList.contains('on'))return false;$('lb').classList.remove('on');if(lbTip&&$('tip').classList.contains('on')){$('tipx').focus()}else back();lbTip=false;return true}
-const closeLb=()=>{if(hideLb()&&lbH){lbH=false;try{history.back()}catch(e){}}};
+function openLb(src,alt,fromTip){const i=$('lbi');i.src=src;i.alt=alt||'';i.classList.remove('zm');$('lb').classList.remove('zm');lbTip=!!fromTip;$('lb').classList.add('on');$('lb').scrollTo(0,0);$('lbx').focus({preventScroll:true})}
+function hideLb(){if(!$('lb').classList.contains('on'))return false;$('lb').classList.remove('on');if(lbTip&&$('tip').classList.contains('on')){$('tipx').focus({preventScroll:true})}else back();lbTip=false;return true}
+const closeLb=()=>{hideLb()};
 addEventListener('popstate',()=>{if(lbH){lbH=false;hideLb()}});
 $('lbi').addEventListener('click',e=>{e.stopPropagation();const i=$('lbi'),L=$('lb'),r=i.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,z=i.classList.toggle('zm');L.classList.toggle('zm',z);if(z){const q=i.getBoundingClientRect();L.scrollTo(Math.max(0,fx*q.width-L.clientWidth/2),Math.max(0,fy*q.height-L.clientHeight/2))}else L.scrollTo(0,0)});
 $('tipC').addEventListener('click',e=>{const m=e.target.closest('.smp');if(m)openLb(m.src,m.alt,true)});
