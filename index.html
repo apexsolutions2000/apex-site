@@ -27,6 +27,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+@keyframes apFade{from{opacity:0}to{opacity:1}}@keyframes apFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes apUp{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}@keyframes apDown{from{transform:none;opacity:1}to{transform:translateY(46px);opacity:0}}
+.tip.on,.shs.on,.lb.on{animation:apFade .22s ease-out}
+.tip.on .card,.shs.on .sc{animation:apUp .28s cubic-bezier(.2,.8,.2,1)}
+.tip.out,.shs.out{animation:apFadeOut .18s ease-in forwards}
+.tip.out .card,.shs.out .sc{animation:apDown .18s ease-in forwards}
+</style>
 </head>
 <body>
 
@@ -230,7 +238,8 @@ addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=document.querySel
   const f=[...d.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);
   if(!f.length){e.preventDefault();return}const i=f.indexOf(document.activeElement);
   if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}});
-const closeTip=()=>{$('tip').classList.remove('on');back()};
+const fadeOff=(el)=>{if(!el.classList.contains('on')||el.classList.contains('out'))return;el.classList.add('out');setTimeout(()=>{el.classList.remove('on','out')},190)};
+const closeTip=()=>{fadeOff($('tip'));back()};
 $('tipx').addEventListener('click',closeTip);$('tip').addEventListener('click',e=>{if(e.target.id==='tip')closeTip()});
 let lbH=false,lbTip=false;
 function openLb(src,alt,fromTip){const i=$('lbi');i.src=src;i.alt=alt||'';i.classList.remove('zm');$('lb').classList.remove('zm');lbTip=!!fromTip;$('lb').classList.add('on');$('lb').scrollTo(0,0);try{history.pushState({lb:1},'');lbH=true}catch(e){}$('lbx').focus()}
@@ -245,7 +254,7 @@ const shareUrl=()=>CFG.url||location.href;
 function openShs(){const u=shareUrl();$('shsU').value=u;$('shsOk').textContent='';$('shsW').href='https://wa.me/?text='+encodeURIComponent(t().shareT+' '+u);$('shs').classList.add('on');$('shsX').focus()}
 async function doShare(){const u=shareUrl();if(navigator.share){try{await navigator.share({title:'Apex Solutions',text:t().shareT,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}openShs()}
 $('shrTop').addEventListener('click',doShare);
-const closeShs=()=>{$('shs').classList.remove('on');back()};
+const closeShs=()=>{fadeOff($('shs'));back()};
 $('shsX').addEventListener('click',closeShs);$('shs').addEventListener('click',e=>{if(e.target.id==='shs')closeShs()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShs()});
 $('shsC').addEventListener('click',async()=>{const u=$('shsU');try{await navigator.clipboard.writeText(u.value)}catch(e){u.select();try{document.execCommand('copy')}catch(_){}}$('shsOk').textContent=t().copied});
