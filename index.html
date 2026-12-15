@@ -250,6 +250,17 @@ $('shsX').addEventListener('click',closeShs);$('shs').addEventListener('click',e
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShs()});
 $('shsC').addEventListener('click',async()=>{const u=$('shsU');try{await navigator.clipboard.writeText(u.value)}catch(e){u.select();try{document.execCommand('copy')}catch(_){}}$('shsOk').textContent=t().copied});
 renderAll();
+/* Warm the browser cache with the sample pictures after the page has opened, so the service buttons open at once */
+(function(){try{
+var c=navigator.connection||{};if(c.saveData)return;
+function paths(l){var o=[];try{var d=INFO[l]||{};for(var k in d){var v=d[k].i;if(v&&o.indexOf(v)<0)o.push(v)}}catch(e){}return o}
+var q=paths(typeof lang!=='undefined'?lang:'sw'),other=paths((typeof lang!=='undefined'?lang:'sw')==='sw'?'en':'sw');
+q=q.concat(other);var n=0;
+function next(){if(n>=q.length)return;var im=new Image();im.decoding='async';var done=function(){setTimeout(next,60)};im.onload=im.onerror=done;im.src=q[n++]}
+function start(){next();next();next()}
+function go(){if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:3000});else setTimeout(start,1500)}
+if(document.readyState==='complete')go();else addEventListener('load',go)
+}catch(e){}})();
 }
 </script>
 <script>
@@ -269,6 +280,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
  if(t.closest('#shsW')){send('shared','whatsapp');return}
  if(t.closest('#shsC')){send('shared','copy link');return}
 },true);
+
 try{if(navigator.share){var o=navigator.share.bind(navigator);navigator.share=function(){return o.apply(null,arguments).then(function(r){send('shared','phone menu');return r})}}}catch(e){}
 })();
 </script>
