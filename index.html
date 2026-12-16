@@ -217,7 +217,7 @@ function renderSvc(){
   $('svc').innerHTML=t().svc.map(([n,d],i)=>`<button class="opt" role="radio" aria-checked="${i===sel}" data-i="${i}"><span><b>${n}</b><small>${d}</small></span><span class="pr">${tsh(PRICE[i])}</span></button>`).join('');
   $('needL').innerHTML=t().need.map(x=>`<li>${x}</li>`).join('');
   const svcL=t().svc.map(([n],i)=>`${i===sel?'☑':'☐'} ${n} – ${tsh(PRICE[i])}`).join('\n');
-  const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t().msg+(t().noList?'':'\n'+svcL)+'\n\n'+t().form.join('\n'))}`;
+  const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t().msg+'\n')}`;
   $('waBar').href=wl;$('waTip').href=wl;$('waLb').href=wl;
 }
 function renderProds(){
