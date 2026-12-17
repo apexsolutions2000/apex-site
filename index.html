@@ -324,7 +324,7 @@ MT.hum(function(o){if(ignoreMe())return;o.site='apex';raw(o)});
 try{if(!sessionStorage.getItem('vc_p')){sessionStorage.setItem('vc_p','1');send('visit')}}catch(e){}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
  if(b=t.closest('#svc .opt')){var n='';try{n=FL[+b.dataset.i]}catch(x){}send('service',n||(b.querySelector('b')||{}).textContent);return}
- if(b=t.closest('#prods .hot')){send('product',b.dataset.n);return}
+ if(b=t.closest('#prods .hot')){send('product',b.dataset.n+'|'+b.dataset.g);return}
  if(t.closest('#waBar')){send('wasend','bar');return}
  if(t.closest('#waTip,#waLb')){send('wasend','flyer');return}
  if(b=t.closest('.seg button')){if(b.dataset.lang)send('lang',b.dataset.lang);return}
