@@ -205,12 +205,12 @@ function renderSvc(){
   $('whyL').innerHTML=t().why3.map(x=>`<li>${esc(x)}</li>`).join('');
 }
 function renderCards(){
-  $('cards').innerHTML=t().svc.map(([n],i)=>`<button type="button" class="scard" data-i="${i}"><img src="img/card-${i===2?'cost2':FL[i]}-${lang}.webp?v=1" alt="" width="${[900,450,480][i]}" height="${[380,426,331][i]}" ${i?'loading="lazy"':''}><b>${esc(n)}</b><span class="tp">${esc(t().tapMore)}</span></button>`).join('');
+  $('cards').innerHTML=t().svc.map(([n],i)=>`<button type="button" class="scard" data-i="${i}"><img src="img/card-${FL[i]}3.webp?v=1" alt="" width="${[1200,900,900][i]}" height="${[522,620,620][i]}" ${i?'loading="lazy"':''}><b>${esc(n)}</b><span class="tp">${esc(t().tapMore)}</span></button>`).join('');
 }
 let svI=-1;
 function renderSv(){
   if(svI<0)return;const k=FL[svI],n=t().svc[svI][0];
-  $('svT').textContent=n;$('svCov').src=`img/card-${k}-${lang}.webp?v=1`;
+  $('svT').textContent=n;$('svCov').src=`img/card-${k}3.webp?v=1`;
   $('svChips').innerHTML=(CH[k][lang]||[]).map(([nm,c,ic])=>`<button type="button" class="hot" data-n="${esc(nm)}" data-g="${k}" style="--c:${c}"><span class="ic" aria-hidden="true" style="background:${c}">${ic}</span>${esc(nm)}</button>`).join('');
   $('svPr').textContent=tsh(PRICE[svI]);
   $('svMore').innerHTML=[0,1,2].filter(j=>j!==svI).map(j=>`<button type="button" data-i="${j}">${esc(t().svc[j][0])}</button>`).join('');
