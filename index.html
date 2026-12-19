@@ -339,7 +339,7 @@ function send(kind,label){try{if(ignoreMe())return;var o={site:'apex',kind:kind}
 MT.hum(function(o){if(ignoreMe())return;o.site='apex';raw(o)});
 try{if(!sessionStorage.getItem('vc_p')){sessionStorage.setItem('vc_p','1');send('visit')}}catch(e){}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
- if(b=t.closest('#cards .scard')){var n='';try{n=FL[+b.dataset.i]}catch(x){}send('service',n||(b.querySelector('b')||{}).textContent);return}
+ if(b=t.closest('#cards .scard')){var n=['Michoro ya Nyumba','Ukaguzi wa Michoro','Makadirio ya Gharama'][+b.dataset.i]||(b.querySelector('b')||{}).textContent||'';send('service',n);return}
  if(b=t.closest('#svChips .hot')){send('product',b.dataset.n+'|'+b.dataset.g);return}
  if(t.closest('#waBar,#waHero,#waEnd,#waSv')){send('wasend','bar');return}
  if(t.closest('#waTip,#waLb')){send('wasend','flyer');return}
