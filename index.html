@@ -337,6 +337,8 @@ window.MTsend=function(k,l){send(k,l)};
 function send(kind,label){try{if(ignoreMe())return;var o={site:'apex',kind:kind};if(label)o.label=String(label).slice(0,80);raw(MT(o))}catch(e){}}
 MT.hum(function(o){if(ignoreMe())return;o.site='apex';raw(o)});
 try{if(!sessionStorage.getItem('vc_p')){sessionStorage.setItem('vc_p','1');send('visit')}}catch(e){}
+/* visit duration: visible seconds this session */
+(function(S){try{var acc=+(sessionStorage.getItem('apx_vt')||0)||0,t=document.visibilityState==='hidden'?0:Date.now(),last=-1;function stop(){if(!t)return;acc+=Date.now()-t;t=0;try{sessionStorage.setItem('apx_vt',String(acc))}catch(e){}var s=Math.round(acc/1000);if(s!==last){last=s;S('leave',String(s))}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')stop();else if(!t)t=Date.now()});addEventListener('pagehide',stop)}catch(e){}})(send);
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
  if(b=t.closest('#cards .scard')){var n=['Michoro ya Nyumba','Ukaguzi wa Michoro','Makadirio ya Gharama'][+b.dataset.i]||(b.querySelector('b')||{}).textContent||'';send('service',n);return}
  if(b=t.closest('#svChips .hot')){send('product',b.dataset.n+'|'+b.dataset.g);return}
