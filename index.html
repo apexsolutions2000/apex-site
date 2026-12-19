@@ -66,6 +66,7 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 
 
 @media(min-width:900px){.hero h1{font-size:clamp(26px,3.1vw,44px)}.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center}.hero .txt{padding:32px 44px}.hwrap{height:100%}.heroimg{height:100%;max-height:520px}}
+img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 <section class="hero" id="top">
 <div class="hwrap"><img class="heroimg" src="img/main.webp?v=6" data-t-alt="heroAlt" alt="" width="1600" height="900">
@@ -266,6 +267,7 @@ const up=e=>{const had=P.delete(e.pointerId);if(!had)return;if(P.size===0&&moved
 L.addEventListener('pointerup',up);L.addEventListener('pointercancel',up);
 L.addEventListener('wheel',e=>{e.preventDefault();lbZoomAt(LV.s*(e.deltaY<0?1.25:0.8),e.clientX,e.clientY)},{passive:false});
 addEventListener('resize',()=>{if(L.classList.contains('on'))lbFit()})})();
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('img,#lb,#tipC,#sv,#cards'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 $('tipC').addEventListener('click',e=>{const m=e.target.closest('.smp');if(m)openLb(m.src,m.alt,true)});
 $('lbx').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target.id!=='lb'||LV.s>1)return;const r=$('lbi').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lb').classList.contains('on'))closeLb();else if($('tip').classList.contains('on'))closeTip();else if($('sv').classList.contains('on'))closeSv()}});
