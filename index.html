@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apex Solutions</title>
+<link rel="preload" as="image" href="img/main-900.webp?v=6" imagesrcset="img/main-900.webp?v=6 900w, img/main.webp?v=6 1600w" imagesizes="(max-width:700px) 300px, 100vw" fetchpriority="high">
 <meta name="claude:search" content="A one-page website for an engineering practice offering house drawings, drawings reviews and building cost estimates, in English and Kiswahili. Visitors choose a service and send their drawings on WhatsApp; payment details are given in the chat once the job is confirmed. Navy, gold and purple, with illustrated service flyers that open full screen.">
 <meta name="description" content="Michoro ya nyumba, ukaguzi wa michoro na makadirio ya gharama, vilivyokaguliwa na mhandisi. Agiza na upokee kupitia WhatsApp.">
 <meta property="og:title" content="Apex Solutions · Jenga kesho bora kwa familia yako"><meta property="og:locale" content="sw_TZ">
@@ -12,15 +13,15 @@
 <meta property="og:image:secure_url" content="https://apexsolutionstz.co.tz/img/share-sq2.jpg"><meta property="og:url" content="https://apexsolutionstz.co.tz/"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800"><meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+
 <style>
 /* VOICE: confident, plain, local engineer's office. IDEA: an order slip under a finished-house render.
    PICTURE: 3D render of a finished house. COLOUR/TYPE: Apex navy, gold, purple; Inter.
    LAYOUT: intro band, 2-step order, service flyers (tap to enlarge), logo sign-off. EN | SW. Always light. */
 :root{color-scheme:light;--bg:#fff;--ink:#1a1f2b;--navy:#14213d;--gold:#c9a227;--soft:#f6f2e6;--line:#e2ddd0;--mute:#5b6270;--green:#1fa855}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -69,7 +70,7 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 <section class="hero" id="top">
-<div class="hwrap"><img class="heroimg" src="img/main.webp?v=6" data-t-alt="heroAlt" alt="" width="1600" height="900">
+<div class="hwrap"><img class="heroimg" src="img/main-900.webp?v=6" srcset="img/main-900.webp?v=6 900w, img/main.webp?v=6 1600w" sizes="(max-width:700px) 300px, 100vw" fetchpriority="high" decoding="async" data-t-alt="heroAlt" alt="" width="1600" height="900">
 <h1 data-t="h1">Build a better future for your family</h1></div>
 <div class="txt">
 <p data-t="heroP">Start with the right house design, a drawings review and a reliable cost estimate.</p>
@@ -207,7 +208,7 @@ function renderSvc(){
   $('whyL').innerHTML=t().why3.map(x=>`<li>${esc(x)}</li>`).join('');
 }
 function renderCards(){
-  $('cards').innerHTML=t().svc.map(([n],i)=>`<button type="button" class="scard" data-i="${i}"><span class="pw"><img src="img/card-${FL[i]}3.webp?v=1" alt="" width="${[1200,900,900][i]}" height="${[522,620,620][i]}" ${i?'loading="lazy"':''}><span class="pill">${esc(t().tapMore)}</span></span><b>${esc(n)}</b></button>`).join('');
+  $('cards').innerHTML=t().svc.map(([n],i)=>`<button type="button" class="scard" data-i="${i}"><span class="pw"><img src="img/card-${FL[i]}3-s.webp?v=1" srcset="img/card-${FL[i]}3-s.webp?v=1 ${[720,540,540][i]}w, img/card-${FL[i]}3.webp?v=1 ${[1200,900,900][i]}w" sizes="(max-width:700px) ${[250,175,175][i]}px, 50vw" decoding="async" alt="" width="${[1200,900,900][i]}" height="${[522,620,620][i]}" ${i?'loading="lazy"':''}><span class="pill">${esc(t().tapMore)}</span></span><b>${esc(n)}</b></button>`).join('');
 }
 let svI=-1;
 function renderSv(){
