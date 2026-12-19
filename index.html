@@ -203,7 +203,7 @@ function renderStatic(){
 function renderSvc(){
   const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t().msg+'\n')}`;
   ['waEnd'].forEach(i=>{$(i).href=wl});
-  $('waSv').href=svI<0?wl:`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t().msg+'\n'+t().svc[svI][0]+' – '+tsh(PRICE[svI])+'\n')}`;
+  $('waSv').href=svI<0?wl:`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t().msg+'\n'+t().svc[svI][0]+'\n')}`;
   $('whyL').innerHTML=t().why3.map(x=>`<li>${esc(x)}</li>`).join('');
 }
 function renderCards(){
