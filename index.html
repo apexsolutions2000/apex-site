@@ -82,8 +82,9 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:820px}
 .scard{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:#fff;border:1.5px solid rgba(201,162,39,.6);border-radius:14px;overflow:hidden;padding:0;box-shadow:0 2px 8px rgba(20,33,61,.16)}
 .scard img{display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover}.scard:nth-child(1){grid-column:1/3}.scard:nth-child(1) img{aspect-ratio:3.03}
-.scard.nolab{padding-bottom:0}.scard.nolab:nth-child(n+2) .pill{top:10px;bottom:auto}
-@media(max-width:699px){.scard .pill{font-size:11px;padding:4px 9px;border-radius:14px}.scard.nolab:nth-child(n+2) .pill{top:8px;right:8px}.scard:nth-child(1) .pill{right:8px;bottom:8px}}
+.scard.nolab{padding-bottom:0}.scard:nth-child(n+2) .pill{top:10px;bottom:auto}
+.scard{display:flex;flex-direction:column;justify-content:flex-start}
+@media(max-width:699px){#cards .scard .pill{font-size:11px;padding:4px 9px;border-radius:14px}#cards .scard:nth-child(n+2) .pill{top:8px;right:8px}#cards .scard:nth-child(1) .pill{right:8px;bottom:8px}}
 .scard b{display:block;font-size:clamp(16px,4.4vw,19px);margin:9px 11px 0;color:var(--navy)}.scard .tp{display:block;margin:3px 11px 12px;font-size:13px;color:#b7791f;font-weight:700}
 .scard .pw{display:block;position:relative}.scard .pill{position:absolute;right:10px;bottom:10px;background:#c9a227;color:#14213d;font-weight:800;font-size:14px;padding:7px 13px;border-radius:20px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.scard b{margin-bottom:12px}
 .scard:active{transform:scale(.98)}.scard:focus-visible{outline:2.5px solid var(--gold);outline-offset:1px}
