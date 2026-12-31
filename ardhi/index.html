@@ -39,6 +39,7 @@ body.locked header,body.locked nav,body.locked main{display:none}body.locked{bac
 #zb{position:absolute;right:10px;top:10px;display:grid;background:#fff;border-radius:14px;box-shadow:0 1px 5px #0005;overflow:hidden}#zb button{width:44px;height:44px;min-height:44px;padding:0;font-size:20px;background:#fff;border-radius:0;box-shadow:0 -1px 0 #d5ddd8}#zb button:focus-visible{outline-offset:-3px}
 #pane{padding:16px;max-width:680px;width:100%;margin:auto}
 .card{display:flex;width:100%;text-align:start;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);margin:10px 0;padding:12px}
+.card.hl{animation:hl 1.8s ease-out}@keyframes hl{0%,45%{background:#d3e8da;border-color:var(--g2)}}
 .card i{width:26px;height:40px;border-radius:6px;border:2px solid;flex:none}.card span{flex:1}.card b{display:block}.card strong{font-size:18px;white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:12px;padding:4px}.seg button{background:transparent;min-height:44px;padding:6px}.seg button[aria-selected=true]{background:var(--g2);color:#fff}
 .eye{display:flex;align-items:center;gap:8px;font-weight:400;font-size:15px;margin:0;min-height:44px}.eye input{width:22px;height:22px;min-height:22px}
@@ -121,6 +122,17 @@ const t=(k,o={})=>(!S.adv&&SIMW[S.lang][k]||W[S.lang][k]).replace(/\{(\w)\}/g,(_
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 for(const l of['en','sw']){W[l].place=D.place[l];W[l].rFarm=D.rFarm[l]}
 let cur=null,editI=-1,pend=null,view=null;
+/* ---------- scroll places and phone Back button ---------- */
+const POS={};let ptY=null,hdY=null,rsT=0;
+const wide=()=>innerWidth>=900&&tab==='L',gy=()=>wide()?$('pane').scrollTop:scrollY,sy1=y=>{if(wide()){$('pane').scrollTop=y;scrollTo(0,0)}else scrollTo(0,y)};
+const goY=y=>{const id=++rsT;let n=0;const f=()=>{if(id!==rsT)return;sy1(y);if(Math.abs(gy()-y)>2&&n++<20)setTimeout(f,60)};f();requestAnimationFrame(()=>{if(id===rsT&&n===0)sy1(y)})};
+for(const v of['pointerdown','wheel','touchstart','keydown'])addEventListener(v,()=>{rsT++},{passive:true,capture:true});
+const keepY=()=>{if(tab==='R')POS.R=gy();else if(!cur)POS[seg]=gy()};
+const toList=()=>{const id=cur&&cur.id,nw=fresh&&fresh[0]===id;tidy();cur=null;ed2=null;editI=-1;pend=null;view=null;render();goY(POS[seg]||0);const c=id&&[...$('list').querySelectorAll('.card')].find(b=>b.dataset.id===id);if(!c)return;c.classList.add('hl');if(nw){const r=c.getBoundingClientRect(),top=wide()?$('pane').getBoundingClientRect().top:$('mapw').getBoundingClientRect().bottom;if(r.top<top||r.bottom>innerHeight)goY(Math.max(0,gy()+r.top-top-(innerHeight-top-r.height)/2))}};
+let popW=false;const isBig=()=>$('mapw').classList.contains('big'),deep=()=>(tab==='L'&&cur?1:0)+(isBig()?1:0),hsD=()=>history.state&&history.state.ard||0;
+const syncH=()=>{if(popW)return;try{let h=hsD();const w=deep();while(h<w)history.pushState({ard:++h},'');if(h>w){popW=true;history.go(w-h);setTimeout(()=>{if(popW){popW=false;syncH()}},700)}}catch(e){popW=false}};
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('popstate',()=>{if(popW){popW=false;return syncH()}const h=hsD();if(deep()>h&&isBig())$('ze').click();if(deep()>h&&cur){$('toast').hidden=true;toList()}syncH()});
 /* ---------- coordinates: WGS 84 / UTM 36S ---------- */
 const A=6378137,F=1/298.257223563,N0=F/(2-F),k0=.9996,Q=A/(1+N0)*(1+N0**2/4+N0**4/64),ec=2*Math.sqrt(N0)/(1+N0);
 const al=[N0/2-2*N0**2/3+5*N0**3/16,13*N0**2/48-3*N0**3/5,61*N0**3/240],be=[N0/2-2*N0**2/3+37*N0**3/96,N0**2/48+N0**3/15,17*N0**3/480],de=[2*N0-2*N0**2/3-2*N0**3,7*N0**2/3-8*N0**3/5,56*N0**3/15];
@@ -218,7 +230,7 @@ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(!P2.size){clearTimeout
 cv.onpointermove=e=>{if(!P2.has(e.pointerId))return;const a=P2.get(e.pointerId),b=xy(e);P2.set(e.pointerId,b);if(P2.size===1){view.c=[view.c[0]-(b[0]-a[0])/view.s,view.c[1]+(b[1]-a[1])/view.s];fast()}else{const[u,v]=[...P2.values()],d=Math.hypot(u[0]-v[0],u[1]-v[1]);if(lastD)zoom(d/lastD,[(u[0]+v[0])/2,(u[1]+v[1])/2],1);lastD=d}};
 cv.onpointerup=cv.onpointercancel=e=>{const had=P2.size;P2.delete(e.pointerId);lastD=0;if(had&&!P2.size)full()};
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!whl){if(soft||raf)draw();grab();whl=1}zoom(e.deltaY<0?1.15:1/1.15,xy(e),1)},{passive:false});
-$('zi').onclick=()=>zoom(1.4);$('zo').onclick=()=>zoom(1/1.4);$('zf').onclick=()=>{home();draw()};$('zh').onclick=()=>{S.hm=true;store();render()};$('zs').onclick=()=>{S.hm=false;store();view=null;render()};$('ze').onclick=()=>{$('mapw').classList.toggle('big');home();draw()};
+$('zi').onclick=()=>zoom(1.4);$('zo').onclick=()=>zoom(1/1.4);$('zf').onclick=()=>{home();draw()};$('zh').onclick=()=>{const y=gy();S.hm=true;store();render();sy1(y);hdY=[y,gy()]};$('zs').onclick=()=>{const g=gy(),y=hdY&&Math.abs(hdY[1]-g)<2?hdY[0]:g;hdY=null;S.hm=false;store();view=null;render();goY(y)};$('ze').onclick=()=>{$('mapw').classList.toggle('big');home();draw();syncH()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mapw').classList.contains('big'))$('ze').click()});
 const ro=new ResizeObserver(()=>{view=null;draw()});ro.observe(cv);
 /* ---------- message bar ---------- */
@@ -234,7 +246,7 @@ function list(){const k=seg,ps=S.parcels.filter(p=>p.k===k),sub=p=>k==='land'?''
  $('eye').onchange=e=>{S.show[k]=e.target.checked;store();view=null;draw()};
  $('list').querySelectorAll('.card').forEach(b=>b.onclick=()=>open1(S.parcels.find(p=>p.id===b.dataset.id)));
  $('new').onclick=()=>{const p={id:'n'+Date.now(),k,name:t(k==='land'?'newName':'n'+k)+' '+(ps.length+1),desc:'',crop:'',pl:'',vr:'',sb:'',pv:'',date:'',sy:k==='poi'?'bld':'etc',st:'oth',sr:null,sp:null,np:null,jobs:[],log:[],c:k==='crop'?(ps.length+4)%COL.length:S.parcels.length%COL.length,pts:[]};S.show[k]=true;S.parcels.push(p);store();fresh=[p.id,p.name];open1(p)}}
-function open1(p){$('toast').hidden=true;cur=p;ptO=!meas(p);ed2=null;tab2=S.adv&&p.k==='crop'&&p.pts.length>2?'rec':'shape';editI=-1;pend=null;view=null;render();$('pane').scrollTop=0;scrollTo(0,0)}
+function open1(p){rsT++;keepY();ptY=null;$('toast').hidden=true;cur=p;ptO=!meas(p);ed2=null;tab2=S.adv&&p.k==='crop'&&p.pts.length>2?'rec':'shape';editI=-1;pend=null;view=null;render();$('pane').scrollTop=0;scrollTo(0,0)}
 /* ---------- crop records ---------- */
 let ptO=true;const meas=p=>p.k==='poi'?p.pts.length>0:p.pts.length>2;let tab2='shape',ed2=null,fresh=null;const tidy=()=>{const p=cur;if(p&&fresh&&fresh[0]===p.id&&!p.pts.length&&!p.desc&&!p.crop&&p.name===fresh[1])S.parcels=S.parcels.filter(q=>q!==p);fresh=null;store()};
 const tabs2=p=>S.adv&&p.k==='crop'?`<div class="seg two" style="margin-top:12px"><button data-t2="rec" aria-selected="${tab2==='rec'}">${t('tRec')}</button><button data-t2="shape" aria-selected="${tab2==='shape'}">${t('tShape')}</button></div>`:'',hook2=()=>$('edit').querySelectorAll('[data-t2]').forEach(b=>b.onclick=()=>{tab2=b.dataset.t2;ed2=null;editI=-1;pend=null;render();$('pane').scrollTop=0});
@@ -251,7 +263,7 @@ function records(){const p=cur,td=stamp(),J=[...cur.jobs].sort((a,b)=>a.d<b.d?-1
  <label style="margin-top:18px">${t('ownJ')}</label><div class="f2"><div><label for="jw">${t('jobW')}</label><select id="jw">${opt('wWee')}</select></div><div><label for="jt">${t('jobD')}</label><input id="jt" type="date"></div></div><button id="js" style="width:100%;margin-top:10px">${t('jobSet')}</button>
  <h3>${t('plH')}</h3><div class="f2"><div><label for="p1">${t('rowS')}</label><input id="p1" inputmode="decimal" value="${p.sr??''}"></div><div><label for="p2">${t('plS')}</label><input id="p2" inputmode="decimal" value="${p.sp??''}"></div></div><p id="pe">${f?t('estN',{n:rN(f)}):`<span class="m">${t('estH')}</span>`}</p><label for="p3">${t('npL')}</label><input id="p3" inputmode="numeric" value="${p.np==null?'':int(p.np)}">
  <h3>${t('recs')}</h3>${m.l.length?`<ol class="pts">${[...m.l].reverse().map(r=>`<li><div><b>${esc(rl(r))}</b>${r.t==='h'?', '+kgs(r.kg)+(r.by?', '+esc(r.by):''):r.q?', '+esc(r.q):''}<small>${day(r.d)}${r.t==='h'?(S.fin&&r.pr!=null?'. '+t('sInc')+' '+shs(sk(r)*r.pr):'')+(r.pd?'. '+t('paidOn')+' '+day(r.pd):''):(S.fin&&r.c!=null?'. '+t('sCost')+' '+shs(r.c):'')+(r.ld!=null?'. '+t('sLd')+' '+dec1(r.ld):'')+(r.wm!=null?'. '+dec1(r.wm)+' m³':'')}</small></div><button data-r2="${esc(r.i)}">${t('edit')}</button></li>`).join('')}</ol>`:`<p class="m">${t('noRec')}</p>`}`;
- $('bk').onclick=()=>{cur=null;ed2=null;view=null;render()};hook2();
+ $('bk').onclick=toList;hook2();
  const go=x=>{ed2=x;render();$('rf').scrollIntoView({block:'center'})};
  if($('aw')){$('aw').onclick=()=>go({t:'w',d:stamp(),w:'wWee',q:'',c:null});if($('ah'))$('ah').onclick=()=>go({t:'h',d:stamp(),kg:null,pr:null})}
  if(x){const say=k=>{$('rm').innerHTML=`<div class="msg bad">${t(k)}</div>`};$('rx').onclick=()=>{ed2=null;render()};for(const i of['rc','rp'])if($(i))$(i).oninput=z=>{const v=z.target.value.replace(/\D/g,'').slice(0,10);z.target.value=v?int(+v):''};
@@ -281,8 +293,8 @@ function editor(){if(S.adv&&cur.k==='crop'&&tab2==='rec')return records();const 
  ${p.k==='land'?`<label for="ss">${t('status')}</label><select id="ss">${['own','sale','oth'].map(k=>`<option value="${k}" ${k===p.st?'selected':''}>${t(k)||'–'}</option>`).join('')}</select><div id="mgw" style="margin-top:14px">${isM(p)?`<div class="msg" style="background:#e2ede5;margin:0"><b>${t('mgS')}</b><button id="mgx" style="width:100%;margin-top:10px;background:#fff">${t('mgX')}</button></div>`:p.st==='own'&&P.length>2?`<button class="p" id="mgb" style="width:100%">${t('mgB')}</button><div class="msg" id="mgq" hidden style="margin:0">${t('mgQ')}<div class="row" style="margin-top:10px"><button class="p" id="mgy">${t('mgY')}</button><button id="mgn">${t('cancel')}</button></div></div>`:P.length>2?`<p class="m">${t('mgH')}</p>`:''}</div>`:''}
  ${poi?'':`<label>${t('colour')}</label><div class="sw">${COL.map((c,i)=>`<button data-c="${i}" aria-label="${t('colour')} ${i+1}" aria-pressed="${i===p.c}" style="background:${c[1]}"></button>`).join('')}</div>`}
  <button class="r" id="dl" style="margin-top:26px;width:100%">${t(p.k==='land'?'delLand':'del'+p.k)}</button>`;
- if($('ptb'))$('ptb').onclick=()=>{ptO=!open;editI=-1;pend=null;render();if(ptO){const y=$('pth').getBoundingClientRect().top;if(innerWidth<900)scrollBy(0,y-$('mapw').offsetHeight-14);else $('pane').scrollTop+=y-$('pane').getBoundingClientRect().top-14}else{$('pane').scrollTop=0;scrollTo(0,0)}};
- hook2();$('bk').onclick=()=>{tidy();cur=null;view=null;render()};$('nm').oninput=x=>{p.name=x.target.value;store();draw()};$('ds').oninput=x=>{p.desc=x.target.value;store();draw()};
+ if($('ptb'))$('ptb').onclick=()=>{if(!open)ptY=gy();ptO=!open;editI=-1;pend=null;render();if(ptO){const y=$('pth').getBoundingClientRect().top;if(innerWidth<900)scrollBy(0,y-$('mapw').offsetHeight-14);else $('pane').scrollTop+=y-$('pane').getBoundingClientRect().top-14}else goY(ptY||0)};
+ hook2();$('bk').onclick=toList;$('nm').oninput=x=>{p.name=x.target.value;store();draw()};$('ds').oninput=x=>{p.desc=x.target.value;store();draw()};
  if($('ss'))$('ss').onchange=x=>{p.st=x.target.value;if(p.st!=='own')p.mg=false;store();render()};if($('mgb')){$('mgb').onclick=()=>{if(crossing(P))return toast(t('cross'));$('mgb').hidden=true;$('mgq').hidden=false};$('mgn').onclick=()=>{$('mgb').hidden=false;$('mgq').hidden=true};$('mgy').onclick=()=>change(()=>{p.mg=true},t('mgOk'))}if($('mgx'))$('mgx').onclick=()=>change(()=>{p.mg=false},t('mgXo'));if($('sy'))$('sy').onchange=x=>{p.sy=x.target.value;store();draw()};if($('dt'))$('dt').onchange=x=>{p.date=x.target.value;store()};if($('pl')){const rotU=()=>{$('rw0').innerHTML=rotW(p)?`<div class="msg bad">${esc(rotW(p))}</div>`:'';$('pv').placeholder=p.pv?'':prevOf(p)};for(const k of['pl','vr','sb','pv'])$(k).oninput=x=>{p[k]=x.target.value;store();rotU()};$('cr').addEventListener('input',rotU);$('dt').addEventListener('change',rotU);rotU()}if($('cr')){$('cr').oninput=x=>{p.crop=x.target.value;store();draw()};$('cr').onchange=()=>{const q=S.parcels.find(q=>q!==p&&q.k==='crop'&&q.crop.trim()&&q.crop.trim().toLowerCase()===p.crop.trim().toLowerCase());if(q&&q.c!==p.c)change(()=>p.c=q.c)}}e.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>change(()=>p.c=+b.dataset.c));
  const gs=$('gs'),ge=$('ge'),say=s=>{$('gm').innerHTML='<div class="msg"></div>';$('gm').firstChild.textContent=s};
  const mv=()=>{const a=$('m1').value,b=$('m2').value,f=(z,d)=>/^\d{1,2}$/.test(z)&&+z<60?+z:d;return[f(a,D.la[1]),f(b,null)]},pre=()=>{const[a,b]=mv();$('dl0').textContent=LA+PAD(a,2)+'.';$('dg').textContent=LO+PAD(b??(ge.value.length===3?degE(+ge.value):D.lo[1]),2)+'.'};
@@ -299,7 +311,7 @@ function editor(){if(S.adv&&cur.k==='crop'&&tab2==='rec')return records();const 
  e.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>change(()=>{const i=+b.dataset.u;[p.pts[i-1],p.pts[i]]=[p.pts[i],p.pts[i-1]];editI=i-1}));
  e.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const i=+b.dataset.j,n=near(en(p.pts[i]));if(n.d>25)return toast(t('tooFar',{d:Math.round(n.d)}));change(()=>{p.pts[i]=['f',+n.x[0].toFixed(2),+n.x[1].toFixed(2)];editI=-1},t('joined',{d:n.d.toFixed(1)}))});
  if($('al'))$('al').onclick=()=>{const a=along(p);if(!a)return toast(t('closeNo'));const has=new Set(p.pts.filter(q=>q[0]==='b').map(q=>q[1])),n=a.filter(q=>!has.has(q[1]));if(!n.length)return toast(t('closeNone'));change(()=>p.pts.push(...n),'+ '+n.length+' '+t('pts'))};
- $('dl').onclick=()=>{const old=clone(S.parcels);S.parcels=S.parcels.filter(q=>q!==p);cur=null;view=null;store();render();toast(t('deleted'),()=>{S.parcels=old;store();view=null;render()})}}
+ $('dl').onclick=()=>{const old=clone(S.parcels);S.parcels=S.parcels.filter(q=>q!==p);cur=null;view=null;store();render();goY(POS[seg]||0);toast(t('deleted'),()=>{S.parcels=old;store();view=null;render()})}}
 /* ---------- report ---------- */
 const PW=1654,PH=2339,inR=p=>S.rk==='sea'?p.k==='crop':S.rk==='all'||p.k===S.rk||p.k==='poi',sel=()=>S.parcels.filter(p=>inR(p)&&!p.off&&okS(p));
 function pages(){const ps=sel(),out=[];let g,y;const f=(z,b)=>g.font=(b?'700 ':'400 ')+z+'px Roboto,"Noto Sans","Segoe UI",Arial,sans-serif',tx=(s,x,yy,z,b,c='#14201a',a='left')=>{f(z,b);g.fillStyle=c;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,yy)};
@@ -355,10 +367,11 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
 /* ---------- put together ---------- */
 let tab='L';
 const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),insB=()=>{$('ins').hidden=alone||hosted||!(window.__ins||ios);$('ins').setAttribute('aria-label',t('install'));$('ins').title=t('install')};
-function render(){document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=t('other');if(cur)seg=cur.k;document.querySelectorAll('nav [data-s]').forEach(b=>{b.textContent=S.adv&&b.dataset.s==='crop'?t('segcrop'):t('nav'+b.dataset.s);b.setAttribute('aria-selected',tab==='L'&&seg===b.dataset.s)});insB();$('tabR').setAttribute('aria-selected',tab==='R');$('land').hidden=tab!=='L';$('rep').hidden=tab!=='R';
+function render(){render0();syncH()}
+function render0(){document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=t('other');if(cur)seg=cur.k;document.querySelectorAll('nav [data-s]').forEach(b=>{b.textContent=S.adv&&b.dataset.s==='crop'?t('segcrop'):t('nav'+b.dataset.s);b.setAttribute('aria-selected',tab==='L'&&seg===b.dataset.s)});insB();$('tabR').setAttribute('aria-selected',tab==='R');$('land').hidden=tab!=='L';$('rep').hidden=tab!=='R';
  if(tab==='R')return report();$('list').hidden=!!cur;$('edit').hidden=!cur;{const m=$('mapw'),was=m.classList.contains('off');m.classList.toggle('off',S.hm);$('zh').setAttribute('aria-label',t('mapHide'));$('zs').textContent='▾ '+t('mapShow');if(was&&!m.classList.contains('off'))view=null}cur?editor():list();draw()}
 $('lang').onclick=()=>{ed2=null;$('toast').hidden=true;S.lang=S.lang==='en'?'sw':'en';store();render()};
-document.querySelectorAll('nav [data-s]').forEach(b=>b.onclick=()=>{$('toast').hidden=true;if(cur)tidy();cur=null;ed2=null;editI=-1;pend=null;seg=b.dataset.s;tab='L';view=null;render();$('pane').scrollTop=0;scrollTo(0,0)});$('tabR').onclick=()=>{if(cur){tidy();cur=null}tab='R';render();scrollTo(0,0)};
+document.querySelectorAll('nav [data-s]').forEach(b=>b.onclick=()=>{$('toast').hidden=true;const same=tab==='L'&&!cur&&seg===b.dataset.s;if(tab==='L'&&cur&&seg===b.dataset.s)return toList();keepY();if(cur)tidy();cur=null;ed2=null;editI=-1;pend=null;seg=b.dataset.s;tab='L';view=null;render();goY(same?0:POS[seg]||0)});$('tabR').onclick=()=>{const same=tab==='R';keepY();if(cur){tidy();cur=null}tab='R';render();goY(same?0:POS.R||0)};
 $('ins').onclick=()=>{if(window.__ins){window.__ins.prompt();window.__ins=null;insB()}else toast(t('iosH'),null,12000)};
 window.__re=insB;render();
 }
